@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T15:11:00.000Z",
+ "savedAt": "2026-12-29T17:41:06.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -856,6 +856,104 @@
       ],
       "selected": "ai.cas.cleverfold",
       "waive": {}
+     },
+     "iOS": {
+      "bundles": [
+       {
+        "id": "ai.cas.cleverfold",
+        "name": "",
+        "formats": [
+         "Banner",
+         "Interstitial",
+         "Rewarded",
+         "AppOpen",
+         "Native"
+        ],
+        "optimal": true,
+        "template": "empty",
+        "prep": {},
+        "manual": {
+         "kidoz|Banner": [
+          {
+           "when": "2026-12-29T17:40:31.209Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:31, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1JkeqxVomM-yzR_Sn2_OV3-TzavR1ozZA/view"
+          },
+          {
+           "when": "2026-12-29T17:40:33.360Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:28:54. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
+          },
+          {
+           "when": "2026-12-29T17:40:35.513Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:10, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
+          }
+         ],
+         "kidoz|Interstitial": [
+          {
+           "when": "2026-12-29T17:40:31.926Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:43, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1JkeqxVomM-yzR_Sn2_OV3-TzavR1ozZA/view"
+          },
+          {
+           "when": "2026-12-29T17:40:34.077Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:01. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
+          }
+         ],
+         "kidoz|Rewarded": [
+          {
+           "when": "2026-12-29T17:40:32.643Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:46, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1JkeqxVomM-yzR_Sn2_OV3-TzavR1ozZA/view"
+          },
+          {
+           "when": "2026-12-29T17:40:34.795Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:04. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
+          },
+          {
+           "when": "2026-12-29T17:40:36.230Z",
+           "status": "No fill",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:15, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
+          }
+         ]
+        },
+        "reports": {},
+        "ads": {
+         "kidoz|Banner": "test",
+         "kidoz|Interstitial": "test",
+         "kidoz|Rewarded": "test"
+        }
+       }
+      ],
+      "selected": "ai.cas.cleverfold",
+      "waive": {}
      }
     }
    }
@@ -866,7 +964,9 @@
    "4.8.5-beta1|Android",
    "4.8.5-beta1|iOS",
    "4.10.0-update-adapters|Android",
-   "4.10.0-update-adapters|Android|ai.cas.cleverfold"
+   "4.10.0-update-adapters|Android|ai.cas.cleverfold",
+   "4.10.0-update-adapters|iOS",
+   "4.10.0-update-adapters|iOS|ai.cas.cleverfold"
   ]
  },
  "files": {}
