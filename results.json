@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T19:07:18.000Z",
+ "savedAt": "2026-12-29T19:11:31.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -1026,6 +1026,60 @@
            "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:15. Бандл com.psvios.hellokitty.goodnight, CAS ID 1566525334 (сборка TestApp: ai.cas.cleverfold), у сети там есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/1FN37rbuQhe9Zj8KBXD1KIxuAe-rBbtLP/view"
           }
+         ],
+         "prado|Banner": [
+          {
+           "when": "2026-12-29T19:11:10.101Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. FLOOR: показа нет, сеть не запускалась, 19:32:32 загружена LastPage. Адаптера Prado 11.0.0.0 нет в сборке (сообщение CAS в логе 29.12 19:32:30). Нужна сборка с адаптером. Тестовый режим, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
+           "logs": "https://drive.google.com/file/d/1Ao22iKlQfloFf9f7HFS0xw4mUD3QMO2j/view"
+          },
+          {
+           "when": "2026-12-29T19:11:12.246Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. BID: показа нет, сеть не запускалась, 19:34:04 загружена LastPage. Адаптера Prado 11.0.0.0 нет в сборке (сообщение CAS в логе 29.12 19:34:03). Нужна сборка с адаптером. Тестовый режим, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
+           "logs": "https://drive.google.com/file/d/1DoAO1nRIoZ7jyjACfyhI4xIXYee5cMq1/view"
+          }
+         ],
+         "prado|Interstitial": [
+          {
+           "when": "2026-12-29T19:11:10.816Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. FLOOR: показа нет, сеть не запускалась, 19:32:37 загружена LastPage. Адаптера Prado 11.0.0.0 нет в сборке (сообщение CAS в логе 29.12 19:32:30). Нужна сборка с адаптером. Тестовый режим, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
+           "logs": "https://drive.google.com/file/d/1Ao22iKlQfloFf9f7HFS0xw4mUD3QMO2j/view"
+          },
+          {
+           "when": "2026-12-29T19:11:12.961Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. BID: показа нет, сеть не запускалась, 19:34:09 загружена LastPage. Адаптера Prado 11.0.0.0 нет в сборке (сообщение CAS в логе 29.12 19:34:03). Нужна сборка с адаптером. Тестовый режим, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
+           "logs": "https://drive.google.com/file/d/1DoAO1nRIoZ7jyjACfyhI4xIXYee5cMq1/view"
+          }
+         ],
+         "prado|Rewarded": [
+          {
+           "when": "2026-12-29T19:11:11.530Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. FLOOR: показа нет, сеть не запускалась, 19:32:50 загружена LastPage. Адаптера Prado 11.0.0.0 нет в сборке (сообщение CAS в логе 29.12 19:32:30). Нужна сборка с адаптером. Тестовый режим, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
+           "logs": "https://drive.google.com/file/d/1Ao22iKlQfloFf9f7HFS0xw4mUD3QMO2j/view"
+          },
+          {
+           "when": "2026-12-29T19:11:13.676Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. BID: показа нет, сеть не запускалась, 19:34:13 загружена LastPage. Адаптера Prado 11.0.0.0 нет в сборке (сообщение CAS в логе 29.12 19:34:03). Нужна сборка с адаптером. Тестовый режим, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
+           "logs": "https://drive.google.com/file/d/1DoAO1nRIoZ7jyjACfyhI4xIXYee5cMq1/view"
+          }
          ]
         },
         "reports": {},
@@ -1038,7 +1092,10 @@
          "fyber|Rewarded": "test",
          "fyber|Native": "test",
          "superawesome|Interstitial": "live",
-         "superawesome|Rewarded": "live"
+         "superawesome|Rewarded": "live",
+         "prado|Banner": "test",
+         "prado|Interstitial": "test",
+         "prado|Rewarded": "test"
         }
        }
       ],
