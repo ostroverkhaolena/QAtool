@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T17:55:48.000Z",
+ "savedAt": "2026-12-29T18:37:00.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -982,6 +982,26 @@
            "comment": "Test Ads. Не проверено: в тестовом конфиге нет блока Native (Required Native Unit Id not set) в логе 29.12 19:50:42, загружена LastPage. Нужен ID блока, адаптер поддерживает Native только через bidding. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
           }
+         ],
+         "superawesome|Interstitial": [
+          {
+           "when": "2026-12-29T18:36:36.569Z",
+           "status": "Need setup",
+           "ads": "live",
+           "actual": "UA",
+           "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:07. Проверяли на другом приложении (ID в логе), где у сети есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1FN37rbuQhe9Zj8KBXD1KIxuAe-rBbtLP/view"
+          }
+         ],
+         "superawesome|Rewarded": [
+          {
+           "when": "2026-12-29T18:36:37.381Z",
+           "status": "Need setup",
+           "ads": "live",
+           "actual": "UA",
+           "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:15. Проверяли на другом приложении (ID в логе), где у сети есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1FN37rbuQhe9Zj8KBXD1KIxuAe-rBbtLP/view"
+          }
          ]
         },
         "reports": {},
@@ -992,7 +1012,9 @@
          "fyber|Banner": "test",
          "fyber|Interstitial": "test",
          "fyber|Rewarded": "test",
-         "fyber|Native": "test"
+         "fyber|Native": "test",
+         "superawesome|Interstitial": "live",
+         "superawesome|Rewarded": "live"
         }
        }
       ],
