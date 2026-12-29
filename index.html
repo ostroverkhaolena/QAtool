@@ -82,6 +82,7 @@ main{padding:28px 0 36px}.crumb{font-size:12px;color:var(--muted);display:flex;g
 .platform.ios .platform-icon{letter-spacing:0}.platform-icon .phone{height:23px;width:15px;border:2px solid currentColor;border-radius:4px;position:relative}.phone::after{content:"";position:absolute;width:5px;bottom:2px;left:3px;border-bottom:1.5px solid currentColor}
 @media(max-width:640px){.platform-count{gap:0}.platform-count b{font-size:20px}.platform-count small,.platform-count .pick{display:none}.platform{column-gap:4px}.platform-foot .track{max-width:none;flex-basis:100%}.platform-title{align-items:flex-start}.platform-count{align-self:start}.platform small{font-size:10px}.platform-icon .phone{width:12px;height:18px}.phone::after{width:4px;left:2px}}
 .shared-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eef2f9;border:1px solid var(--line);border-radius:11px;padding:10px 15px;margin-bottom:16px;font-size:13px}.shared-bar[hidden]{display:none}
+.ads-select{height:32px;min-width:98px;padding:0 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px}.ads-label{white-space:nowrap}
 .shared-view :is(.own-only,#release-actions,#case-form,#waive-form,[data-action="add-network"],[data-action="import"],[data-action="delete-bundle"],[data-action="lock"],[data-action="backup"]){display:none}
 </style>
 </head>
@@ -103,9 +104,13 @@ const tags=Object.keys(DATA.releases), [oldTag,newTag]=tags, platforms=['Android
 const formatList=['Banner','Interstitial','Rewarded','AppOpen','Native'];
 const fullMaxPreset=new Set(['inmobi','pangle','vungle','cas-exchange','ysonetwork','google','ironsource','unity','chartboost','fyber','ogury']);
 const bundleIdPatterns={Android:String.raw`[A-Za-z0-9_\-]+(\.[A-Za-z0-9_\-]+)+`,iOS:'[0-9]+'};
-const statusList=['Не проверяли','Pass','Fail','No fill','Inconclusive','Need setup'];
-const tones={'Не проверяли':'none',Pass:'ok',Fail:'fail','No fill':'warn',Inconclusive:'warn','Need setup':'info'};
-const attentionStatuses=['No fill','Inconclusive','Need setup'];
+const statusList=['Не проверяли','Pass','Fail','Internal error','No fill','Inconclusive','Need setup'];
+const tones={'Не проверяли':'none',Pass:'ok',Fail:'fail','Internal error':'fail','No fill':'warn',Inconclusive:'warn','Need setup':'info'};
+const attentionStatuses=['Internal error','No fill','Inconclusive','Need setup'];
+const adsTypes=[['test','Test Ads'],['live','Live Ads']];
+const adsLabel=type=>adsTypes.find(([key])=>key===type)?.[1]||'';
+// Results saved before the ads type existed count for both types.
+const byAds=(rows,type)=>rows.filter(e=>!e.ads||e.ads===type);
 const skipLabel='Не будем проверять';
 const logFileLimit=5*1024*1024;
 const rankText={high:'Высокий',medium:'Средний',low:'Низкий',none:'Нет данных'};
@@ -352,9 +357,12 @@ function latestResult(rows){
   return outcomes.find(e=>e.status==='Pass')||outcomes[0];
 }
 function coverageFor(platformState,key,bundles=platformState.bundles){
-  const statuses=bundles.flatMap(b=>latestOutcomes(history(b,key)));
+  // Test and live results are separate, so a new result of one type does not replace the other.
+  const statuses=bundles.flatMap(b=>{const rows=history(b,key);return adsTypes.flatMap(([type])=>latestOutcomes(byAds(rows,type)))});
   return {pass:statuses.some(e=>e.status==='Pass'),fail:statuses.some(e=>e.status==='Fail'),waive:platformState.waive[key]||''};
 }
+const adsOf=(app,key)=>app.ads?.[key]||latestResult(history(app,key))?.ads||'test';
+const currentResult=(app,key)=>latestResult(byAds(history(app,key),adsOf(app,key)));
 const coverage=(r,p,id,f,bundles)=>coverageFor(state(r,p),ck(id,f),bundles);
 const isSkipped=(id,format)=>!!state().waive[ck(id,format)];
 function plan(r=release,p=platform){
@@ -602,7 +610,7 @@ function netView(nodes){
   const rows=filtered(nodes)
     .map(n=>({...n,formats:n.cases.map(c=>c.f)}))
     .filter(n=>!formatSelections.networks.size||n.formats.some(matchesFormat))
-    .filter(n=>filter==='all'||filter==='release'&&n.kind!=='carry'||filter==='carry'&&carry(n)||filter==='new'&&n.kind==='new'||filter==='ready'&&ready(bundle(),n.id)||filter==='problem'&&(n.s.fail||n.formats.some(f=>!isSkipped(n.id,f)&&state().bundles.some(b=>attentionStatuses.includes(latestResult(history(b,ck(n.id,f)))?.status)))));
+    .filter(n=>filter==='all'||filter==='release'&&n.kind!=='carry'||filter==='carry'&&carry(n)||filter==='new'&&n.kind==='new'||filter==='ready'&&ready(bundle(),n.id)||filter==='problem'&&(n.s.fail||n.formats.some(f=>!isSkipped(n.id,f)&&state().bundles.some(b=>attentionStatuses.includes(currentResult(b,ck(n.id,f))?.status)))));
   const columns=[
     ['name','Сеть',n=>name(n.id)],
     ['type','Тип',kindLabel],
@@ -669,6 +677,10 @@ function prepView(nodes){
 function emptyBundlePanel(title){
   return `<section class="panel">${panelHead(title)}<div class="bundle-tools">${appContext()}${bundleControls()}</div></section>`;
 }
+function adsCell(id,format,type){
+  if(locked())return `<span class="ads-label">${adsLabel(type)}</span>`;
+  return `<select class="ads-select" data-ads data-id="${id}" data-f="${format}" title="Результат в строке показан для выбранной рекламы" aria-label="Реклама · ${esc(name(id))} · ${format}">${options(adsTypes,type)}</select>`;
+}
 function testsView(nodes){
   const b=bundle(),rows=[];
   if(!b)return emptyBundlePanel('Чек-лист бандла');
@@ -677,9 +689,9 @@ function testsView(nodes){
     if(!prep(b,n.id).take)continue;
     for(const c of n.cases){
       if(!b.formats.includes(c.f)||!matchesFormat(c.f))continue;
-      const last=latestResult(history(b,ck(n.id,c.f))),status=isSkipped(n.id,c.f)?skipLabel:last?.status||statusList[0];
+      const key=ck(n.id,c.f),last=currentResult(b,key),status=isSkipped(n.id,c.f)?skipLabel:last?.status||statusList[0];
       if(filter!=='all'&&filter!==status&&!(filter==='carry'&&c.from))continue;
-      rows.push({n,c,status,comment:last?.comment||''});
+      rows.push({n,c,status,ads:adsOf(b,key),comment:last?.comment||''});
     }
   }
   const reports=Object.entries(b.reports);
@@ -687,6 +699,7 @@ function testsView(nodes){
     ['name','Сеть',({n})=>name(n.id)],
     ['format','Формат',({c})=>c.f],
     ['country','Доступность по странам',({n})=>availability(n.id)],
+    ['ads','Реклама',({ads})=>adsLabel(ads)],
     ['status','Результат',({status})=>status],
     ['comment','Комментарий',({comment})=>comment],
     ['ready','Подготовка',({n})=>Number(ready(b,n.id))],
@@ -709,7 +722,7 @@ function testsView(nodes){
     </div>`).join('')||'<div class="report-item muted">Пока нет привязанных отчётов для этого бандла.</div>'}</section>
     <section class="panel">${panelHead('Чек-лист бандла',`<div class="actions">${exportResult}${copy}</div>`)}
     ${toolbar([['all','Все результаты'],...statusList,skipLabel,['carry','Перенесено']],formats)}
-    ${tableList(columns,rows,({n,c,status,comment})=>`<tr${status===skipLabel?' class="skip-case"':''}><td>${netName(n)}</td><td>${c.f}</td><td>${esc(availability(n.id))}</td><td>${chip(status,status===skipLabel?'ok':tones[status])}</td>${commentCell(comment)}<td>${ready(b,n.id)?chip('Готово','ok'):chip(reasons(n.id)[0]||'Проверить','warn')}</td><td>${btn('Проверка','case','small',`data-id="${n.id}" data-f="${c.f}"`)}</td></tr>`,'проверок')}</section>`;
+    ${tableList(columns,rows,({n,c,status,ads,comment})=>`<tr${status===skipLabel?' class="skip-case"':''}><td>${netName(n)}</td><td>${c.f}</td><td>${esc(availability(n.id))}</td><td>${adsCell(n.id,c.f,ads)}</td><td>${chip(status,status===skipLabel?'ok':tones[status])}</td>${commentCell(comment)}<td>${ready(b,n.id)?chip('Готово','ok'):chip(reasons(n.id)[0]||'Проверить','warn')}</td><td>${btn('Проверка','case','small',`data-id="${n.id}" data-f="${c.f}"`)}</td></tr>`,'проверок')}</section>`;
 }
 function networkDialog(id,bundleId=''){
   const n=plan()[id],m=adapterRecord(id),ch=releaseData().changes[id],formats=networkFormats(id);
@@ -722,7 +735,7 @@ function networkDialog(id,bundleId=''){
   const item=(label,value)=>`<div><span class="sub">${label}</span><b>${esc(value)}</b></div>`;
   const blocks=cases.map(c=>{
     const k=ck(id,c.f),v=coverage(release,platform,id,c.f,bundles);
-    const evidence=bundles.map(app=>[app,latestResult(history(app,k))]).filter(x=>x[1]).map(([app,e])=>`<div class="fine bundle-id-text">${esc(bundleDisplayName(app))} · ${esc(e.status)}${e.actual?' · '+esc(e.actual):''}</div>`).join('');
+    const evidence=bundles.map(app=>[app,currentResult(app,k)]).filter(x=>x[1]).map(([app,e])=>`<div class="fine bundle-id-text">${esc(bundleDisplayName(app))} · ${esc(e.status)}${e.actual?' · '+esc(e.actual):''}${e.ads?' · '+adsLabel(e.ads):''}</div>`).join('');
     const badge=v.waive?chip(skipLabel,'ok'):v.pass?chip('Подтверждено','ok'):chip('Открыто','warn');
     return `<tr${v.waive?' class="skip-case"':''}>
       <td>${c.f}${c.from?'<small class="sub">С '+esc(caseOrigin(c))+'</small>':''}</td>
@@ -777,7 +790,7 @@ function deleteBundle(id){
 }
 function caseDialog(id,f,bundleId){
   const b=findBundle(bundleId)||bundle(),k=ck(id,f),v=coverage(release,platform,id,f);
-  const hist=history(b,k),last=latestResult(hist),available=canTest(b,id,f);
+  const hist=history(b,k),ads=adsOf(b,k),last=currentResult(b,k),available=canTest(b,id,f);
   const attrs=`data-id="${id}" data-f="${f}" data-app="${esc(b.id)}"`;
   const apps=state().bundles.filter(app=>app===b||canTest(app,id,f)||history(app,k).length);
   const bundleLabel=openNetwork?`<label class="inline"><span>Бандл</span><select class="bundle-select" data-case-bundle ${attrs}>${options(bundleOptions(apps),b.id)}</select></label>`:`<span class="bundle-id-text">Бандл · ${esc(bundleDisplayName(b))}</span>`;
@@ -786,14 +799,14 @@ function caseDialog(id,f,bundleId){
     const file=e.attachment;
     const download=file?btn(icon('download')+' '+esc(file.name),'download-log-file','small',
       `data-key="${esc(file.id)}" data-filename="${esc(file.name)}" aria-label="Скачать файл ${esc(file.name)}"`):'';
-    return `<div class="log">${chip(e.status,tones[e.status])} ${new Date(e.when).toLocaleString('ru-RU')} · ${esc(e.actual||'Страна не указана')}<div>${esc(e.comment||'')} ${e.url?href(e.url,'Отчёт'):''} ${safeUrl(e.logs)?href(safeUrl(e.logs),'Логи'):esc(e.logs||'')}</div>${download}</div>`;
+    return `<div class="log">${chip(e.status,tones[e.status])} ${e.ads?chip(adsLabel(e.ads),'none'):''} ${new Date(e.when).toLocaleString('ru-RU')} · ${esc(e.actual||'Страна не указана')}<div>${esc(e.comment||'')} ${e.url?href(e.url,'Отчёт'):''} ${safeUrl(e.logs)?href(safeUrl(e.logs),'Логи'):esc(e.logs||'')}</div>${download}</div>`;
   }).join('');
   modal(name(id)+' · '+f,`<div class="inline">${badge(platform)} <span class="mono">${esc(releaseName(release))}</span></div><div class="case-context fine">${bundleLabel}${version?`<span>Адаптер ${esc(version)}</span>`:''}</div><div class="fine">Доступность по странам · ${esc(availability(id))}</div>
   <h3 class="own-only">Результат проверки</h3>${available?'':`<div class="note warn">${b.formats.includes(f)?'Сеть не взята в тест на этом бандле.':'В бандле недоступен этот формат.'}</div>`}
-  <form id="case-form" ${attrs}><fieldset style="border:0;padding:0" ${disabled(locked()||!available)}><div class="split"><label class="field">Статус<select name="status">${options(statusList,last?.status||'Не проверяли')}</select></label><label class="field">Фактическая страна (необязательно)<input name="actual" placeholder="US" maxlength="2" value="${esc(last?.actual||'')}"></label></div>
+  <form id="case-form" ${attrs}><fieldset style="border:0;padding:0" ${disabled(locked()||!available)}><div class="split"><label class="field">Статус<select name="status">${options(statusList,last?.status||'Не проверяли')}</select></label><label class="field">Реклама<select name="ads">${options(adsTypes,ads)}</select></label></div>
+  <div class="split"><label class="field">Фактическая страна (необязательно)<input name="actual" placeholder="US" maxlength="2" value="${esc(last?.actual||'')}"></label><label class="field">Ссылка на логи<input name="logs" type="url" placeholder="https://…"></label></div>
   <label class="field">Комментарий<input name="comment" placeholder="Что показала проверка"></label>
-  <div class="split"><label class="field">Ссылка на логи<input name="logs" type="url" placeholder="https://…"></label>
-  <label class="field">Импорт файла<input name="attachment" type="file" aria-describedby="log-file-hint"><small class="fine" id="log-file-hint">До 5 МБ. Файл хранится в этом браузере.</small></label></div>
+  <label class="field">Импорт файла<input name="attachment" type="file" aria-describedby="log-file-hint"><small class="fine" id="log-file-hint">До 5 МБ. Файл хранится в этом браузере.</small></label>
   <div class="feedback" id="form-error" role="alert"></div><div class="dialog-foot"><button class="btn primary">Записать результат</button></div></fieldset></form>
   <h3>История бандла</h3>${timeline||'<div class="fine">Прогонов пока нет.</div>'}
   <div class="divider own-only"></div><h3 class="own-only">Перенос в следующий релиз</h3>
@@ -988,7 +1001,7 @@ function importParams(){
 function analyzeRows(raw,params,overrides={}){
   const rows=Array.isArray(raw)?raw.slice():parseRows(raw),heads=(rows.shift()||[]).map(normalize);
   function col(...names){return heads.findIndex(x=>names.includes(x))}
-  const n=col('network','сеть'),f=col('advtype','adtype','format','формат'),s=col('status','статус'),g=col('country','geo','страна'),l=col('logs','логи'),c=col('commentmediations','comment','комментарий');
+  const n=col('network','сеть'),f=col('advtype','adtype','format','формат'),s=col('status','статус'),g=col('country','geo','страна'),l=col('logs','логи'),c=col('commentmediations','comment','комментарий'),a=col('ads','реклама');
   const pl=col('platform','платформа'),sdk=col('cassdk','версияcas'),appId=col('bundle','бандл'),adapter=col('adapter','версияадаптера');
   if(Math.min(n,f,s)<0)throw Error('Не найдены заголовки Network, Adv Type и Status.');
   const out=[],planned=plan(),app=bundle();
@@ -1012,7 +1025,7 @@ function analyzeRows(raw,params,overrides={}){
     else if(!status)error='Неизвестный статус';
     else if(country&&!/^[A-Z]{2}$/.test(country))error='Нужен код страны';
     else if(!net.cases.some(q=>q.f===format))error='Формат вне плана релиза';
-    out.push({i:i+2,rawName,id,format,rawFormat:val(f),status,rawStatus:val(s),actual:country,comment:val(c),logs:val(l),error,canMap,key:!error?ck(id,format):''});
+    out.push({i:i+2,rawName,id,format,rawFormat:val(f),status,rawStatus:val(s),actual:country,comment:val(c),logs:val(l),ads:/live/i.test(val(a))?'live':/test/i.test(val(a))?'test':'',error,canMap,key:!error?ck(id,format):''});
   }
   return out;
 }
@@ -1052,7 +1065,7 @@ function finishReport(linkOnly){
     const results=linkOnly?previous?.results||{}:{};
     if(!linkOnly){
       for(const e of runDraft.entries.filter(e=>!e.error)){
-        (results[e.key]??=[]).push({status:e.status,actual:e.actual,logs:e.logs,comment:e.comment,line:e.i,when});
+        (results[e.key]??=[]).push({status:e.status,actual:e.actual,logs:e.logs,comment:e.comment,line:e.i,when,...(e.ads?{ads:e.ads}:{})});
       }
     }
     b.reports[ref.key]={url:ref.url,name:title||previous?.name||'QA-отчёт',country:actual||previous?.country||'',comment,when,results};
@@ -1079,14 +1092,14 @@ async function copyText(text,title){
   catch{modal(title,`<label class="field">Выделите и скопируйте текст<textarea readonly id="copy-text">${esc(text)}</textarea></label>`);$('#copy-text').select()}
 }
 function checklistRows(app){
-  const rows=[['Network','Adv Type','Доступность по странам','Country','Status','Logs','Comment Mediations','Platform','CAS SDK','Bundle','Adapter']];
+  const rows=[['Network','Adv Type','Доступность по странам','Country','Status','Logs','Comment Mediations','Platform','CAS SDK','Bundle','Adapter','Ads']];
   for(const n of Object.values(plan()).sort((a,b)=>name(a.id).localeCompare(name(b.id)))){
     if(!inRun(app,n.id))continue;
     for(const c of n.cases){
       if(!app.formats.includes(c.f))continue;
-      const last=latestResult(history(app,ck(n.id,c.f)));
+      const key=ck(n.id,c.f),last=currentResult(app,key);
       const status=isSkipped(n.id,c.f)?skipLabel:last?.status||statusList[0];
-      rows.push([name(n.id),c.f,availability(n.id),last?.actual||'',status,last?.logs||'',last?.comment||'',platform,releaseName(release),app.id,adapterRecord(n.id).version||'']);
+      rows.push([name(n.id),c.f,availability(n.id),last?.actual||'',status,last?.logs||'',last?.comment||'',platform,releaseName(release),app.id,adapterRecord(n.id).version||'',adsLabel(adsOf(app,key))]);
     }
   }
   return rows;
@@ -1155,7 +1168,7 @@ async function exportResults(button){
   try{
     const xls=await loadXlsLibrary();
     const book=xls.utils.book_new(),sheet=xls.utils.aoa_to_sheet(rows);
-    sheet['!cols']=[24,14,25,11,17,32,48,12,18,30,18].map(wch=>({wch}));
+    sheet['!cols']=[24,14,25,11,17,32,48,12,18,30,18,11].map(wch=>({wch}));
     xls.utils.book_append_sheet(book,sheet,'Результаты');
     xls.writeFile(book,filename,{bookType:'biff8',bookSST:true});
   }catch{
@@ -1224,9 +1237,11 @@ function readBackup(raw){
   const caseKey=key=>{const parts=key.split('|');return parts.length===2&&isArtifact(parts[0])&&formatList.includes(parts[1])};
   const date=v=>{need(Number.isFinite(Date.parse(str(v))));return v};
   const webUrl=v=>{need(!str(v)||safeUrl(v));return v};
+  const adsType=v=>{need(adsTypes.some(([key])=>key===v));return v};
   const attempt=e=>{
     object(e);need(statusList.includes(e.status));
     const out=optional(e,{status:e.status,when:date(e.when)},['actual','comment','logs','legacyRegion']);
+    if(e.ads!==undefined)out.ads=adsType(e.ads);
     if(e.url!==undefined)out.url=webUrl(e.url);
     if(e.line!==undefined){need(Number.isInteger(e.line));out.line=e.line}
     if(e.attachment){
@@ -1243,7 +1258,7 @@ function readBackup(raw){
     need(list(b.formats).length&&b.formats.every(f=>formatList.includes(f)));
     return {id:b.id,name:str(b.name??''),formats:b.formats.slice(),optimal:!!b.optimal,template:str(b.template),
       prep:mapObject(b.prep,isArtifact,s=>({take:!!object(s).take,config:!!s.config,manual:!!s.manual})),
-      manual:results(b.manual),
+      manual:results(b.manual),...(b.ads?{ads:mapObject(b.ads,caseKey,adsType)}:{}),
       reports:mapObject(b.reports,key=>/^[A-Za-z0-9_-]+@\d+$/.test(key),r=>
         optional(object(r),{url:webUrl(r.url),when:date(r.when),results:results(r.results)},['name','country','comment']))};
   };
@@ -1473,6 +1488,13 @@ document.addEventListener('change',e=>{
     $('#dialog').scrollTop=scroll;
     $('[data-skip-format="'+skipFormat+'"]').focus({preventScroll:true});
   }
+  if(el.matches('[data-ads]')&&!locked()){
+    const {id,f}=el.dataset,scroll=el.closest('.table-wrap').scrollLeft;
+    (bundle().ads??={})[ck(id,f)]=el.value;
+    save();renderContent();
+    const next=$('[data-ads][data-id="'+id+'"][data-f="'+f+'"]');
+    if(next){next.closest('.table-wrap').scrollLeft=scroll;next.focus({preventScroll:true})}
+  }
   if(el.matches('[data-prep]')&&!locked()){
     const {id,prep:field}=el.dataset,b=bundle(),wrapper=el.closest('.table-wrap');
     const scroll=wrapper.scrollLeft;
@@ -1570,7 +1592,8 @@ document.addEventListener('submit',async e=>{
       if(logs&&!safeUrl(logs)){formError('Укажите ссылку HTTP или HTTPS.');return}
       const file=data.get('attachment');
       if(file?.size>logFileLimit){formError('Файл должен быть не больше 5 МБ.');return}
-      const result={when:new Date().toISOString(),status,actual,comment:text('comment'),logs};
+      const ads=text('ads')==='live'?'live':'test';
+      const result={when:new Date().toISOString(),status,ads,actual,comment:text('comment'),logs};
       if(file?.name){
         const button=form.querySelector('.dialog-foot button');
         if(button.disabled)return;
@@ -1590,6 +1613,7 @@ document.addEventListener('submit',async e=>{
         result.attachment={id:fileId,name:file.name,size:file.size};
       }
       (b.manual[ck(id,f)]??=[]).push(result);
+      (b.ads??={})[ck(id,f)]=ads;
       save();render();caseDialog(id,f,appId);toast('Результат записан');break;
     }
     case 'waive-form':{
