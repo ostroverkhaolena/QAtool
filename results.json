@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T18:37:00.000Z",
+ "savedAt": "2026-12-29T18:50:08.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -897,6 +897,14 @@
            "actual": "US",
            "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:10, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
            "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
+          },
+          {
+           "when": "2026-12-29T18:49:48.726Z",
+           "status": "No fill",
+           "ads": "live",
+           "actual": "US",
+           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:07. Проверяли на другом приложении (ID в логе), где у сети есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/19VzV_eZClOWijxOy6VE25LaQOlYpIiOq/view"
           }
          ],
          "kidoz|Interstitial": [
@@ -915,6 +923,14 @@
            "actual": "US",
            "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:01. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
            "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
+          },
+          {
+           "when": "2026-12-29T18:49:49.541Z",
+           "status": "No fill",
+           "ads": "live",
+           "actual": "US",
+           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:10 и 20:47:14. В UA то же самое (20:46:11 и 20:46:16). Проверяли на другом приложении (ID в логе), где у сети есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/19VzV_eZClOWijxOy6VE25LaQOlYpIiOq/view"
           }
          ],
          "kidoz|Rewarded": [
@@ -941,6 +957,14 @@
            "actual": "US",
            "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:15, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
            "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
+          },
+          {
+           "when": "2026-12-29T18:49:50.358Z",
+           "status": "No fill",
+           "ads": "live",
+           "actual": "US",
+           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:13. В UA то же самое (20:46:15). Проверяли на другом приложении (ID в логе), где у сети есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/19VzV_eZClOWijxOy6VE25LaQOlYpIiOq/view"
           }
          ],
          "fyber|Banner": [
@@ -1006,9 +1030,9 @@
         },
         "reports": {},
         "ads": {
-         "kidoz|Banner": "test",
-         "kidoz|Interstitial": "test",
-         "kidoz|Rewarded": "test",
+         "kidoz|Banner": "live",
+         "kidoz|Interstitial": "live",
+         "kidoz|Rewarded": "live",
          "fyber|Banner": "test",
          "fyber|Interstitial": "test",
          "fyber|Rewarded": "test",
