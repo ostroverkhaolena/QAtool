@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T18:50:08.000Z",
+ "savedAt": "2026-12-29T19:07:18.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -879,7 +879,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "UA",
-           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:31, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:31, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1JkeqxVomM-yzR_Sn2_OV3-TzavR1ozZA/view"
           },
           {
@@ -887,7 +887,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:28:54. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:28:54. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
           },
           {
@@ -895,7 +895,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:10, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:10, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
           },
           {
@@ -903,7 +903,7 @@
            "status": "No fill",
            "ads": "live",
            "actual": "US",
-           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:07. Проверяли на другом приложении (ID в логе), где у сети есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
+           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:07. Бандл com.psvios.vladandnikita.supermarket, CAS ID 1532189895 (сборка TestApp: ai.cas.cleverfold), у сети там есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/19VzV_eZClOWijxOy6VE25LaQOlYpIiOq/view"
           }
          ],
@@ -913,7 +913,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "UA",
-           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:43, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:43, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1JkeqxVomM-yzR_Sn2_OV3-TzavR1ozZA/view"
           },
           {
@@ -921,7 +921,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:01. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:01. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
           },
           {
@@ -929,7 +929,7 @@
            "status": "No fill",
            "ads": "live",
            "actual": "US",
-           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:10 и 20:47:14. В UA то же самое (20:46:11 и 20:46:16). Проверяли на другом приложении (ID в логе), где у сети есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
+           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:10 и 20:47:14. В UA то же самое (20:46:11 и 20:46:16). Бандл com.psvios.vladandnikita.supermarket, CAS ID 1532189895 (сборка TestApp: ai.cas.cleverfold), у сети там есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/19VzV_eZClOWijxOy6VE25LaQOlYpIiOq/view"
           }
          ],
@@ -939,7 +939,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "UA",
-           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:46, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. FLOOR: показа нет, No Fill в логе 29.12 19:26:46, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1JkeqxVomM-yzR_Sn2_OV3-TzavR1ozZA/view"
           },
           {
@@ -947,7 +947,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:04. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. SERVBID: показа нет, No Fill в логе 29.12 19:29:04. Запрос ставки ушёл, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1eIWnSCK4XeFf2BIZinVUWWXR9Q5z2F7X/view"
           },
           {
@@ -955,7 +955,7 @@
            "status": "No fill",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:15, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
+           "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:15, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
           },
           {
@@ -963,7 +963,7 @@
            "status": "No fill",
            "ads": "live",
            "actual": "US",
-           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:13. В UA то же самое (20:46:15). Проверяли на другом приложении (ID в логе), где у сети есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
+           "comment": "Live Ads. BID: No Fill, ставок нет, в логе 29.12 20:47:13. В UA то же самое (20:46:15). Бандл com.psvios.vladandnikita.supermarket, CAS ID 1532189895 (сборка TestApp: ai.cas.cleverfold), у сети там есть блоки. FLOOR не проверен: SDK загрузил только блок биддинга. Адаптер 11.0.0.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/19VzV_eZClOWijxOy6VE25LaQOlYpIiOq/view"
           }
          ],
@@ -973,7 +973,7 @@
            "status": "Pass",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. Ad Impression в логе 29.12 19:48:22 и 19:48:32 (320x50), 19:48:40 (MREC), waterfall, блок Floor. Клики есть, замечание: одно касание баннера в 19:48:23 дало два клика. Bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "comment": "Test Ads. Ad Impression в логе 29.12 19:48:22 и 19:48:32 (320x50), 19:48:40 (MREC), waterfall, блок Floor. Клики есть, замечание: одно касание баннера в 19:48:23 дало два клика. Bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
           }
          ],
@@ -983,7 +983,7 @@
            "status": "Pass",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. Ad Impression в логе 29.12 19:49:01 (waterfall, блок Floor), клики и закрытие есть, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "comment": "Test Ads. Ad Impression в логе 29.12 19:49:01 (waterfall, блок Floor), клики и закрытие есть, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
           }
          ],
@@ -993,7 +993,7 @@
            "status": "Pass",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. Ad Impression в логе 29.12 19:49:46 (waterfall, блок Floor), клик есть, награда получена, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "comment": "Test Ads. Ad Impression в логе 29.12 19:49:46 (waterfall, блок Floor), клик есть, награда получена, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
           }
          ],
@@ -1003,7 +1003,7 @@
            "status": "Need setup",
            "ads": "test",
            "actual": "US",
-           "comment": "Test Ads. Не проверено: в тестовом конфиге нет блока Native (Required Native Unit Id not set) в логе 29.12 19:50:42, загружена LastPage. Нужен ID блока, адаптер поддерживает Native только через bidding. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "comment": "Test Ads. Не проверено: в тестовом конфиге нет блока Native (Required Native Unit Id not set) в логе 29.12 19:50:42, загружена LastPage. Нужен ID блока, адаптер поддерживает Native только через bidding. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0. Бандл ai.cas.cleverfold, CAS ID 6831571085",
            "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
           }
          ],
@@ -1013,7 +1013,7 @@
            "status": "Need setup",
            "ads": "live",
            "actual": "UA",
-           "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:07. Проверяли на другом приложении (ID в логе), где у сети есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
+           "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:07. Бандл com.psvios.hellokitty.goodnight, CAS ID 1566525334 (сборка TestApp: ai.cas.cleverfold), у сети там есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/1FN37rbuQhe9Zj8KBXD1KIxuAe-rBbtLP/view"
           }
          ],
@@ -1023,7 +1023,7 @@
            "status": "Need setup",
            "ads": "live",
            "actual": "UA",
-           "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:15. Проверяли на другом приложении (ID в логе), где у сети есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
+           "comment": "Live Ads. FLOOR: показа нет, адаптер ответил «Format not implemented» в логе 29.12 20:26:15. Бандл com.psvios.hellokitty.goodnight, CAS ID 1566525334 (сборка TestApp: ai.cas.cleverfold), у сети там есть блоки. На iOS сеть работает только через IronSource, нужно приложение с такой настройкой. Адаптер 10.2.6.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/1FN37rbuQhe9Zj8KBXD1KIxuAe-rBbtLP/view"
           }
          ]
