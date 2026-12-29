@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T17:42:52.000Z",
+ "savedAt": "2026-12-29T17:55:48.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -942,13 +942,57 @@
            "comment": "Test Ads. SERVBID, повтор: показа нет, снова No Fill в логе 29.12 19:31:15, ставки нет, загружена LastPage. Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0, iPhone 16",
            "logs": "https://drive.google.com/file/d/1trqwF3wb7TmgGnf4lozLznt3sDBPtOra/view"
           }
+         ],
+         "fyber|Banner": [
+          {
+           "when": "2026-12-29T17:55:17.777Z",
+           "status": "Pass",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. Ad Impression в логе 29.12 19:48:22 и 19:48:32 (320x50), 19:48:40 (MREC), waterfall, блок Floor. Клики есть, замечание: одно касание баннера в 19:48:23 дало два клика. Bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
+          }
+         ],
+         "fyber|Interstitial": [
+          {
+           "when": "2026-12-29T17:55:18.692Z",
+           "status": "Pass",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. Ad Impression в логе 29.12 19:49:01 (waterfall, блок Floor), клики и закрытие есть, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
+          }
+         ],
+         "fyber|Rewarded": [
+          {
+           "when": "2026-12-29T17:55:19.607Z",
+           "status": "Pass",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. Ad Impression в логе 29.12 19:49:46 (waterfall, блок Floor), клик есть, награда получена, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
+          }
+         ],
+         "fyber|Native": [
+          {
+           "when": "2026-12-29T17:55:20.521Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "US",
+           "comment": "Test Ads. Не проверено: в тестовом конфиге нет блока Native (Required Native Unit Id not set) в логе 29.12 19:50:42, загружена LastPage. Нужен ID блока, адаптер поддерживает Native только через bidding. Тестовый режим, адаптер 8.5.3.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PlGmWlhx6U23LQKsjir2bZUOHF4DGydn/view"
+          }
          ]
         },
         "reports": {},
         "ads": {
          "kidoz|Banner": "test",
          "kidoz|Interstitial": "test",
-         "kidoz|Rewarded": "test"
+         "kidoz|Rewarded": "test",
+         "fyber|Banner": "test",
+         "fyber|Interstitial": "test",
+         "fyber|Rewarded": "test",
+         "fyber|Native": "test"
         }
        }
       ],
