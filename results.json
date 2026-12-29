@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T15:02:48.000Z",
+ "savedAt": "2026-12-29T15:11:00.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -610,6 +610,14 @@
            "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
            "logs": "",
            "ads": "test"
+          },
+          {
+           "when": "2026-12-29T15:10:34.745Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Test Ads. FLOOR: показа нет, в сборке нет адаптера Pangle CSJ. В логе 29.12 17:08:05 CAS требует адаптер PangleCSJ 7.9.2.4. Banner 17:08:05 и MREC 17:08:08: показана LastPage. Нужна сборка с адаптером. SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PQjmL8dgnU3gEQW2azYU_35uX80H_DY8/view"
           }
          ],
          "panglecsj|Interstitial": [
@@ -620,6 +628,14 @@
            "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
            "logs": "",
            "ads": "test"
+          },
+          {
+           "when": "2026-12-29T15:10:35.567Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Test Ads. FLOOR: показа нет, в сборке нет адаптера Pangle CSJ. В логе 29.12 17:08:05 CAS требует адаптер PangleCSJ 7.9.2.4. Interstitial 17:08:12: загружена LastPage. Нужна сборка с адаптером. SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PQjmL8dgnU3gEQW2azYU_35uX80H_DY8/view"
           }
          ],
          "panglecsj|Rewarded": [
@@ -630,6 +646,14 @@
            "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
            "logs": "",
            "ads": "test"
+          },
+          {
+           "when": "2026-12-29T15:10:36.390Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Не проверяли: в сборке нет адаптера Pangle CSJ. В логе 29.12 17:08:05 CAS требует адаптер PangleCSJ 7.9.2.4. Rewarded в этом запуске не загружали. Нужна сборка с адаптером. SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PQjmL8dgnU3gEQW2azYU_35uX80H_DY8/view"
           }
          ],
          "panglecsj|Native": [
@@ -640,6 +664,14 @@
            "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
            "logs": "",
            "ads": "test"
+          },
+          {
+           "when": "2026-12-29T15:10:37.212Z",
+           "status": "Need setup",
+           "ads": "test",
+           "actual": "UA",
+           "comment": "Не проверяли: в сборке нет адаптера Pangle CSJ. В логе 29.12 17:08:05 CAS требует адаптер PangleCSJ 7.9.2.4. Native в этом запуске не загружали. Нужна сборка с адаптером. SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1PQjmL8dgnU3gEQW2azYU_35uX80H_DY8/view"
           }
          ],
          "prado|Banner": [
@@ -814,7 +846,11 @@
          "superawesome|Interstitial": "test",
          "superawesome|Rewarded": "test",
          "bluesea|Banner": "live",
-         "mintegral|Banner": "live"
+         "mintegral|Banner": "live",
+         "panglecsj|Banner": "test",
+         "panglecsj|Interstitial": "test",
+         "panglecsj|Rewarded": "test",
+         "panglecsj|Native": "test"
         }
        }
       ],
