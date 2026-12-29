@@ -1,0 +1,654 @@
+{
+ "type": "cas-network-qa.backup",
+ "version": 1,
+ "savedAt": "2026-12-29T14:36:54.000Z",
+ "data": {
+  "schema": 2,
+  "releases": {
+   "4.8.4-beta1": {
+    "closed": false,
+    "platforms": {
+     "Android": {
+      "bundles": [],
+      "selected": "",
+      "waive": {}
+     },
+     "iOS": {
+      "bundles": [],
+      "selected": "",
+      "waive": {}
+     }
+    }
+   },
+   "4.8.5-beta1": {
+    "closed": false,
+    "platforms": {
+     "Android": {
+      "bundles": [],
+      "selected": "",
+      "waive": {}
+     },
+     "iOS": {
+      "bundles": [],
+      "selected": "",
+      "waive": {}
+     }
+    }
+   },
+   "4.10.0-update-adapters": {
+    "closed": false,
+    "platforms": {
+     "Android": {
+      "bundles": [
+       {
+        "id": "ai.cas.cleverfold",
+        "name": "",
+        "formats": [
+         "Banner",
+         "Interstitial",
+         "Rewarded",
+         "AppOpen",
+         "Native"
+        ],
+        "optimal": true,
+        "template": "empty",
+        "prep": {
+         "apptimism": {
+          "take": true,
+          "config": false,
+          "manual": false
+         }
+        },
+        "manual": {
+         "apptimism|Interstitial": [
+          {
+           "when": "2026-12-29T09:58:11.593Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 11:54:59, тестовый режим, адаптер 0.2.4.0",
+           "logs": ""
+          }
+         ],
+         "apptimism|Rewarded": [
+          {
+           "when": "2026-12-29T09:58:26.706Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 11:55:55, награда получена, тестовый режим, адаптер 0.2.4.0",
+           "logs": ""
+          }
+         ],
+         "bidease|Banner": [
+          {
+           "when": "2026-12-29T10:03:06.820Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 12:01:29 (320x50) и 12:01:43 (MREC), тестовый режим, адаптер 3.0.5.0",
+           "logs": ""
+          }
+         ],
+         "bidease|Interstitial": [
+          {
+           "when": "2026-12-29T10:03:16.799Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 12:02:08, тестовый режим, адаптер 3.0.5.0",
+           "logs": ""
+          }
+         ],
+         "bidease|Rewarded": [
+          {
+           "when": "2026-12-29T10:03:31.550Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 12:02:33, награда получена, тестовый режим, адаптер 3.0.5.0",
+           "logs": ""
+          }
+         ],
+         "bigo|Banner": [
+          {
+           "when": "2026-12-29T11:16:22.193Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:14:38 (320x50) и 13:14:56 (MREC), клики есть, bidding: ставка выиграла, тестовый режим, адаптер 6.3.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bigo|Rewarded": [
+          {
+           "when": "2026-12-29T11:16:39.146Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:15:04, награда получена, клика не было, bidding: ставка выиграла, тестовый режим, адаптер 6.3.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bigo|Interstitial": [
+          {
+           "when": "2026-12-29T11:17:26.166Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:16:29, клик есть, bidding: ставка выиграла, тестовый режим, адаптер 6.3.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bigo|AppOpen": [
+          {
+           "when": "2026-12-29T11:18:26.969Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:17:23, клик есть, bidding: ставка выиграла, тестовый режим, адаптер 6.3.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bigo|Native": [
+          {
+           "when": "2026-12-29T11:18:43.188Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:18:07, клик есть, bidding: ставка выиграла, тестовый режим, адаптер 6.3.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bluesea|Banner": [
+          {
+           "when": "2026-12-29T11:27:29.178Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:23:29 (waterfall), клик есть. ПРОБЛЕМА: bidding не работает, ServerBid ответил HTTP 400 {\"nbr\":2102} в 13:23:07. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T11:39:35.751Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 13:37:30, клик есть, ставка $0.0109 получена и выиграла (клиентский Bid). Ошибка HTTP 400 {\"nbr\":2102} из прошлой записи относится только к ServerBid. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bluesea|Interstitial": [
+          {
+           "when": "2026-12-29T11:27:42.698Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:24:20 (waterfall), клик есть. Bidding для этого формата не проверен. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T11:39:47.636Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 13:37:39, клик есть, ставка $0.0109 получена и выиграла (клиентский Bid). ServerBid для этого формата не проверен. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "bluesea|Rewarded": [
+          {
+           "when": "2026-12-29T11:27:54.731Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:25:56 (waterfall), награда получена, клика не было. Bidding для этого формата не проверен. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T11:43:56.176Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 13:38:16, награда получена 13:43:29, клика не было, ставка $0.0109 получена и выиграла (клиентский Bid). ServerBid для этого формата не проверен. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "fyber|Interstitial": [
+          {
+           "when": "2026-12-29T11:48:35.488Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:45:23 (waterfall, блок Sample), клика не было, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.2.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "fyber|Rewarded": [
+          {
+           "when": "2026-12-29T11:49:54.502Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "Ad Impression в логе 29.12 13:47:06 (waterfall, блок Sample), клик есть, награда получена, bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.2.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "fyber|Banner": [
+          {
+           "when": "2026-12-29T11:51:08.323Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "Показа нет: No Fill (Code: 3) в логе 29.12 13:44:57 (320x50) и 13:45:15 (MREC), waterfall, блок Sample, показана LastPage. Bidding-блоков в запуске нет. Тестовый режим, адаптер 8.5.2.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "fyber|Native": [
+          {
+           "when": "2026-12-29T11:51:24.610Z",
+           "status": "Need setup",
+           "actual": "UA",
+           "comment": "Не проверено: в тестовом конфиге нет блока Native (Required Native Unit Id not set, Code: 10) в логе 29.12 13:49:45, показана LastPage. Нужен ID блока. Тестовый режим, адаптер 8.5.2.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "displayio|Banner": [
+          {
+           "when": "2026-12-29T12:10:09.184Z",
+           "status": "Need setup",
+           "actual": "UA",
+           "comment": "Не проверено: инициализация с appId 9261 падает, publisher inactive (#2529), в логе 29.12 13:55:49 (UA) и 14:07:15 (CZ), показана LastPage. Нужен активный аккаунт или рабочий тестовый appId. Тестовый режим, блок Floor, адаптер 5.8.3.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "displayio|Interstitial": [
+          {
+           "when": "2026-12-29T12:10:23.317Z",
+           "status": "Need setup",
+           "actual": "UA",
+           "comment": "Не проверено: инициализация с appId 9261 падает, publisher inactive (#2529), в логе 29.12 13:56:14 (UA) и 14:07:20 (CZ), показана LastPage. Нужен активный аккаунт или рабочий тестовый appId. Тестовый режим, блок Floor, адаптер 5.8.3.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "displayio|Rewarded": [
+          {
+           "when": "2026-12-29T12:10:37.087Z",
+           "status": "Need setup",
+           "actual": "UA",
+           "comment": "Не проверено: инициализация с appId 9261 падает, publisher inactive (#2529), в логе 29.12 13:56:17 (UA) и 14:07:23 (CZ), показана LastPage. Нужен активный аккаунт или рабочий тестовый appId. Тестовый режим, блок Floor, адаптер 5.8.3.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "displayio|Native": [
+          {
+           "when": "2026-12-29T12:10:52.549Z",
+           "status": "Need setup",
+           "actual": "UA",
+           "comment": "Не проверено: инициализация с appId 9261 падает, publisher inactive (#2529), в логе 29.12 13:56:25 (UA), показана LastPage. Нужен активный аккаунт или рабочий тестовый appId. Тестовый режим, блок Floor, адаптер 5.8.3.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "kidoz|Banner": [
+          {
+           "when": "2026-12-29T12:14:03.494Z",
+           "status": "No fill",
+           "actual": "CZ",
+           "comment": "Показа нет: No Fill (Code: 3), ответ сети 10404 No offers, в логе 29.12 14:11:46, показана LastPage. Демо-аккаунт (publisher ID 5), блок Floor, bidding-блоков в запуске нет. Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T12:14:59.553Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "Повтор: снова No Fill (Code: 3) в логе 29.12. ServBid 14:13:03 (CZ), сервер ответил 204, ставки нет; Floor 14:13:40 (UA). Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "kidoz|Interstitial": [
+          {
+           "when": "2026-12-29T12:14:16.893Z",
+           "status": "No fill",
+           "actual": "CZ",
+           "comment": "Показа нет: No Fill (Code: 3) в логе 29.12 14:11:53, загружена LastPage. Демо-аккаунт (publisher ID 5), блок Floor, bidding-блоков в запуске нет. Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T12:15:12.684Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "Повтор: снова No Fill (Code: 3) в логе 29.12. ServBid 14:13:06 (CZ), сервер ответил 204, ставки нет; Floor 14:13:42 (UA). Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "kidoz|Rewarded": [
+          {
+           "when": "2026-12-29T12:14:29.288Z",
+           "status": "No fill",
+           "actual": "CZ",
+           "comment": "Показа нет: No Fill (Code: 3) в логе 29.12 14:11:56, загружена LastPage. Демо-аккаунт (publisher ID 5), блок Floor, bidding-блоков в запуске нет. Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T12:15:28.951Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "Повтор: снова No Fill (Code: 3) в логе 29.12. ServBid 14:13:08 (CZ), сервер ответил 204, ставки нет; Floor 14:13:44 (UA). Демо-аккаунт (publisher ID 5). Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "maticoo|Banner": [
+          {
+           "when": "2026-12-29T12:26:09.359Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 14:18:34, всего 9 показов подряд, клик есть, ставка $0.54 выиграла во всех 9 запросах. MREC на bid не поддерживается. Тестовый режим, адаптер 2.0.7.5, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "maticoo|Interstitial": [
+          {
+           "when": "2026-12-29T12:26:47.669Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 14:23:23, клик и закрытие есть. Внимание: в ответе сети ecpm 1000.0167, а auctionPrice 0.0167; доход показа записан как $1.000017. Тестовый режим, адаптер 2.0.7.5, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "maticoo|Rewarded": [
+          {
+           "when": "2026-12-29T12:27:05.777Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 14:25:36, клик, награда и закрытие есть, ставка $0.0452. Тестовый режим, адаптер 2.0.7.5, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "maticoo|Native": [
+          {
+           "when": "2026-12-29T12:27:33.228Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 14:26:49, клика в логе нет. Внимание: в ответе сети ecpm 1000.6105, а auctionPrice 0.6105; доход показа записан как $1.00061. Тестовый режим, адаптер 2.0.7.5, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "maticoo|AppOpen": [
+          {
+           "when": "2026-12-29T12:35:38.768Z",
+           "status": "Need setup",
+           "actual": "UA",
+           "comment": "Показа нет: AppOpen Unit for Bidding Ad not supported (Code: 10) в логе 29.12 14:26:45, загружена LastPage. Формат отключён в адаптере (коммит 2de92eb6a). Блок Floor не запускали. Тестовый режим, адаптер 2.0.7.5, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "mintegral|Interstitial": [
+          {
+           "when": "2026-12-29T12:42:55.738Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 14:41:14, клик и закрытие есть, ставка $0.115983. Загрузка контента 7,4 с. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "mintegral|Rewarded": [
+          {
+           "when": "2026-12-29T12:43:07.367Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 14:40:22, награда и закрытие есть, клика в логе нет, ставка $0.235448. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": ""
+          },
+          {
+           "when": "2026-12-29T12:48:09.856Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "FLOOR: Ad Impression в логе 29.12 14:43:19, награда и закрытие есть (14:46:48), клика в логе нет. Загрузка 6,9 с. Из лога убраны повторяющиеся строки графики. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "mintegral|Banner": [
+          {
+           "when": "2026-12-29T12:51:33.842Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "Показа нет: No Fill (Code: 3) в логе 29.12. BID: Banner 14:40:06, MREC 14:40:16, ответ сети 204 has no bid. FLOOR: Banner 14:42:50, MREC 14:43:01. Загружена LastPage. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "mintegral|AppOpen": [
+          {
+           "when": "2026-12-29T12:51:47.324Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "BID: показа нет, No Fill (Code: 3) в логе 29.12 14:42:20, ответ сети 204 has no bid, загружена LastPage. Блок Floor не запускали. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "mintegral|Native": [
+          {
+           "when": "2026-12-29T12:51:58.433Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "BID: показа нет, No Fill (Code: 3) в логе 29.12 14:42:24, ответ сети 204 has no bid, показана LastPage. Блок Floor не запускали. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "moloco|Banner": [
+          {
+           "when": "2026-12-29T12:58:46.139Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Moloco нет в тестовом сьюте (Cleverfold), сеть не сконфигурирована. Лога нет",
+           "logs": ""
+          }
+         ],
+         "moloco|Interstitial": [
+          {
+           "when": "2026-12-29T12:58:46.851Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Moloco нет в тестовом сьюте (Cleverfold), сеть не сконфигурирована. Лога нет",
+           "logs": ""
+          }
+         ],
+         "moloco|Rewarded": [
+          {
+           "when": "2026-12-29T12:58:47.561Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Moloco нет в тестовом сьюте (Cleverfold), сеть не сконфигурирована. Лога нет",
+           "logs": ""
+          }
+         ],
+         "moloco|Native": [
+          {
+           "when": "2026-12-29T12:58:48.271Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Moloco нет в тестовом сьюте (Cleverfold), сеть не сконфигурирована. Лога нет",
+           "logs": ""
+          }
+         ],
+         "monetrix|Interstitial": [
+          {
+           "when": "2026-12-29T13:05:32.383Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 15:03:00, клик и закрытие есть, ставка $0.00495. Тестовый режим, адаптер 1.5.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "monetrix|Rewarded": [
+          {
+           "when": "2026-12-29T13:05:46.500Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 15:04:02, клик, награда и закрытие есть, ставка $0.00495. Тестовый режим, адаптер 1.5.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "monetrix|Native": [
+          {
+           "when": "2026-12-29T13:05:59.501Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 15:04:41, клики есть (3), ставка $0.011436, ответ сети 4,5 с. Тестовый режим, адаптер 1.5.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "monetrix|Banner": [
+          {
+           "when": "2026-12-29T13:14:59.888Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "BID: показа нет, No Fill в логе 29.12: Banner 14:59:46 (Code: 3), MREC 15:02:54 (Code: 0), загружена LastPage. У Banner и MREC один ID блока 439310709. Блок Floor не запускали. Тестовый режим, адаптер 1.5.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pangle|Interstitial": [
+          {
+           "when": "2026-12-29T13:47:41.201Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 15:43:59, закрытие есть, клика в логе нет, ставка $0.71439. Тестовый режим, адаптер 8.5.0.4, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pangle|Rewarded": [
+          {
+           "when": "2026-12-29T13:48:05.618Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 15:47:09, награда и закрытие есть, клика в логе нет, ставка $0.51967. Тестовый режим, адаптер 8.5.0.4, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pangle|AppOpen": [
+          {
+           "when": "2026-12-29T13:48:21.678Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 15:47:34, клик и закрытие есть, ставка $1.22052. Тестовый режим, адаптер 8.5.0.4, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pangle|Banner": [
+          {
+           "when": "2026-12-29T13:57:45.916Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "BID: показа нет в логе 29.12. Banner 15:43:47: ошибка Appid is not registered on pangle media platform (40060), первый запрос сразу после инициализации, повторно не запускали. MREC 15:43:53: No Fill (Code: 3). Загружена LastPage. Блок Floor не запускали. Тестовый режим, адаптер 8.5.0.4, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pangle|Native": [
+          {
+           "when": "2026-12-29T13:58:01.666Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "BID: показа нет, No Fill (Code: 3) дважды в логе 29.12: 15:47:45 и 15:47:49, показана LastPage. Блок Floor не запускали. Тестовый режим, адаптер 8.5.0.4, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "panglecsj|Banner": [
+          {
+           "when": "2026-12-29T13:58:38.439Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
+           "logs": ""
+          }
+         ],
+         "panglecsj|Interstitial": [
+          {
+           "when": "2026-12-29T13:58:39.158Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
+           "logs": ""
+          }
+         ],
+         "panglecsj|Rewarded": [
+          {
+           "when": "2026-12-29T13:58:39.880Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
+           "logs": ""
+          }
+         ],
+         "panglecsj|Native": [
+          {
+           "when": "2026-12-29T13:58:40.596Z",
+           "status": "Need setup",
+           "actual": "",
+           "comment": "Не проверяли: Pangle CSJ исключена из сборки Cleverfold (заменена обычной Pangle). Лога нет",
+           "logs": ""
+          }
+         ],
+         "prado|Banner": [
+          {
+           "when": "2026-12-29T14:09:25.906Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "FLOOR: показа нет, No Fill (Code: 3) в логе 29.12 16:01:13, загружена LastPage. Bidding не запускали. Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "prado|Interstitial": [
+          {
+           "when": "2026-12-29T14:09:26.818Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "FLOOR: показа нет, No Fill (Code: 3) в логе 29.12 16:01:22, загружена LastPage. Bidding не запускали. Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "prado|Rewarded": [
+          {
+           "when": "2026-12-29T14:09:27.736Z",
+           "status": "No fill",
+           "actual": "UA",
+           "comment": "FLOOR: показа нет, No Fill (Code: 3) в логе 29.12 16:01:25, загружена LastPage. Bidding не запускали. Тестовый режим, адаптер 11.0.0.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pubmatic|Banner": [
+          {
+           "when": "2026-12-29T14:10:07.680Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12: Banner 16:06:21 и 16:06:28, MREC 16:06:31 и 16:06:35, клики есть, ставка $20 (ImageBid). Тестовый режим, адаптер 5.6.1.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pubmatic|Interstitial": [
+          {
+           "when": "2026-12-29T14:10:08.596Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 16:06:40, клик и закрытие есть, ставка $20 (ImageBid), VideoBid $3 проиграл. Тестовый режим, адаптер 5.6.1.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pubmatic|Rewarded": [
+          {
+           "when": "2026-12-29T14:10:09.512Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 16:07:32 и 16:07:57, клик есть, ставка $3 (VideoBid). Награда получена во втором показе (16:08:22), первый пропущен (skip), награды нет. Тестовый режим, адаптер 5.6.1.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ],
+         "pubmatic|Native": [
+          {
+           "when": "2026-12-29T14:10:10.429Z",
+           "status": "Pass",
+           "actual": "UA",
+           "comment": "BID: Ad Impression в логе 29.12 16:08:28, клик есть, ставка $20 (ImageBid). Тестовый режим, адаптер 5.6.1.0, SDK 4.9.0",
+           "logs": ""
+          }
+         ]
+        },
+        "reports": {}
+       }
+      ],
+      "selected": "ai.cas.cleverfold",
+      "waive": {}
+     }
+    }
+   }
+  },
+  "builtIn": [
+   "4.8.4-beta1|Android",
+   "4.8.4-beta1|iOS",
+   "4.8.5-beta1|Android",
+   "4.8.5-beta1|iOS",
+   "4.10.0-update-adapters|Android",
+   "4.10.0-update-adapters|Android|ai.cas.cleverfold"
+  ]
+ },
+ "files": {}
+}
