@@ -84,11 +84,11 @@ main{padding:28px 0 36px}.crumb{font-size:12px;color:var(--muted);display:flex;g
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="brand"><span class="mark" id="mark"></span><b>CAS</b><i></i><span>QA Workspace</span></div><div class="top-right"><span class="local"><i class="dot"></i> Локальный прототип</span><button class="btn" data-action="sources">Источники данных ↗</button></div></div></header>
+<header class="top"><div class="wrap"><div class="brand"><span class="mark" id="mark"></span><b>CAS</b><i></i><span>QA Workspace</span></div><div class="top-right"><span class="local"><i class="dot"></i> Локальный прототип</span><button class="btn" data-action="backup">Резервная копия</button><button class="btn" data-action="sources">Источники данных ↗</button></div></div></header>
 <main class="wrap"><div class="crumb" id="crumb"></div><div class="hero"><div><h1>Адаптеры сетей</h1><div class="meta" id="release-meta"></div></div>
 <div class="release-tools"><label class="selectwrap release-control"><span>Релиз SDK</span><select id="release" aria-label="Релиз SDK"></select></label><div class="actions" id="release-actions"></div></div></div>
 <div class="platforms" id="platforms" aria-label="Платформы"></div><div class="switchrow"><nav class="tabs" id="tabs" aria-label="Разделы релиза"></nav><button class="btn small" data-action="compare">Сравнить платформы</button></div>
-<div id="content"></div><footer class="footer"><span>Бандлы и начальные результаты демонстрационные.</span><span id="source-summary" class="source-state" role="status"></span><span id="save-note">Изменения сохраняются в этом браузере</span></footer></main>
+<div id="content"></div><footer class="footer"><span id="source-summary" class="source-state" role="status"></span><span id="save-note">Изменения сохраняются в этом браузере</span></footer></main>
 <dialog id="dialog" aria-labelledby="dialog-heading"><header class="dialog-head"><div class="modal-title" id="dialog-title"></div><button class="iconbtn" aria-label="Закрыть" data-action="close">✕</button></header><div class="dialog-body" id="dialog-body"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script type="application/json" id="external-snapshot">{"sheet":{"date":"2026-12-17","rows":{"applovin":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any","tier":"1"},"apptimism":{"formats":["Interstitial","Rewarded"],"geo":"Any","tier":null},"facebook":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any except ru","tier":"2"},"bidease":{"formats":["Banner","Interstitial","Rewarded"],"geo":"USA","tier":"3"},"bidmachine":{"formats":["Banner","Interstitial","Rewarded"],"geo":"USA","tier":null},"bigo":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"USA, ru","tier":"2"},"bluesea":{"formats":["Banner","Interstitial","Rewarded"],"geo":"USA","tier":"3"},"cas-exchange":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":"3"},"chartboost":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"3"},"cas-promo":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"3"},"displayio":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":null},"fyber":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":null},"google":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any except ru","tier":"1"},"googlenext":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any except ru","tier":null},"hyprmx":{"formats":["Banner","Interstitial","Rewarded"],"geo":"USA","tier":"3"},"inmobi":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":"2"},"ironsource":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"3"},"kidoz":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"3"},"vungle":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any","tier":"2"},"maticoo":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any","tier":"3"},"mintegral":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any","tier":"2"},"moloco":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":"2"},"monetrix":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":"2"},"ogury":{"formats":["Banner","Interstitial","Rewarded"],"geo":"USA","tier":"3"},"pangle":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"Any except ru","tier":"2"},"prado":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"3"},"pubmatic":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":null},"smaato":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":null},"startio":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":"3"},"superawesome":{"formats":["Interstitial","Rewarded"],"geo":"Any","tier":null},"unity":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"1"},"verve":{"formats":["Banner","Interstitial","Rewarded","Native"],"geo":"Any","tier":"3"},"yango":{"formats":["Banner","Interstitial","Rewarded","AppOpen","Native"],"geo":"ru","tier":"2"},"ysonetwork":{"formats":["Banner","Interstitial","Rewarded"],"geo":"Any","tier":"2"}}},"optimal":{"date":"2026-12-17","rows":{"applovin":true,"apptimism":false,"facebook":true,"bidease":false,"bidmachine":false,"bigo":true,"bluesea":false,"cas-exchange":true,"chartboost":false,"cas-promo":false,"displayio":false,"fyber":false,"google":true,"googlenext":false,"hyprmx":false,"inmobi":true,"ironsource":true,"kidoz":false,"vungle":true,"maticoo":false,"mintegral":true,"moloco":true,"monetrix":true,"ogury":false,"pangle":true,"prado":false,"pubmatic":false,"smaato":false,"startio":false,"superawesome":false,"unity":true,"verve":false,"yango":true,"ysonetwork":true}}}</script>
@@ -157,49 +157,30 @@ function makeBundle(id,formats,optimal,template,name=''){
   return {id,name,formats,optimal,template,prep:{},manual:{},reports:{}};
 }
 function makeState(){
-  const result={schema:2,releases:{}};
-  for(const r of tags){
-    const row=result.releases[r]={closed:false,platforms:{}};
-    for(const p of platforms){
-      const a=makeBundle('com.example.cas.showcase',formatList.slice(),true,'demo');
-      const b=makeBundle('com.example.cas.arcade',['Banner','Interstitial','Rewarded'],true,'arcade');
-      row.platforms[p]={bundles:[a,b],selected:a.id,waive:{}};
-      for(const id of Object.keys(DATA.releases[r][p].catalog)){
-        const cfg=DATA.configs[p][id];
-        for(const app of [a,b]){
-          const first=app===a;
-          app.prep[id]={
-            take:first||optimal(id)===true,
-            config:r===oldTag||!!cfg?.configured&&(first||optimal(id)===true),
-            manual:r===oldTag&&optimal(id)===false
-          };
+  const emptyPlatform=()=>({bundles:[],selected:'',waive:{}});
+  return {schema:2,releases:Object.fromEntries(tags.map(r=>[r,{
+    closed:false,platforms:Object.fromEntries(platforms.map(p=>[p,emptyPlatform()]))
+  }]))};
+}
+// Earlier versions saved made-up bundles and results. Remove them, but keep whatever people recorded.
+const demoTemplates=['demo','arcade'],demoTimes=['2026-10-26T12:00:00Z','2026-11-20T12:00:00Z'];
+const isDemoResult=e=>e.comment==='Демонстрационный прогон'&&demoTimes.includes(e.when);
+function removeDemoData(saved){
+  for(const row of Object.values(saved.releases)){
+    for(const platformState of Object.values(row.platforms)){
+      for(const b of platformState.bundles){
+        if(!demoTemplates.includes(b.template))continue;
+        for(const [key,attempts] of Object.entries(b.manual)){
+          b.manual[key]=attempts.filter(e=>!isDemoResult(e));
+          if(!b.manual[key].length)delete b.manual[key];
         }
       }
-      const demo=(id,f,status,app=a)=>{
-        const region=reqGeo(networkInfo(id)?.geo||'Any')[0];
-        const actual=region==='ANY'?'':region.startsWith('!')?'US':region;
-        app.manual[ck(id,f)]=[{status,actual,comment:'Демонстрационный прогон',when:r===oldTag?'2026-10-26T12:00:00Z':'2026-11-20T12:00:00Z'}];
-      };
-      if(r===oldTag){
-        for(const id of Object.keys(DATA.releases[r][p].changes)){
-          const info=networkInfo(id);
-          if(!info)continue;
-          for(const f of info.formats){
-            const open=(id==='bluesea'&&f==='Rewarded')||(id==='pangle'&&f==='Interstitial')||(id===(p==='iOS'?'hyprmx':'displayio')&&f==='Banner');
-            demo(id,f,open?'Inconclusive':'Pass');
-          }
-        }
-      }else{
-        for(const id of ['unity','vungle','mintegral','pangle','bigo']){
-          demo(id,'Banner','Pass');
-          demo(id,'Rewarded',id==='vungle'?'Inconclusive':'Pass');
-        }
-        demo('unity','Interstitial','Pass',b);
-        demo('unity','Interstitial','Fail',a);
-      }
+      platformState.bundles=platformState.bundles.filter(b=>
+        !demoTemplates.includes(b.template)||Object.keys(b.manual).length||Object.keys(b.reports).length);
+      if(!platformState.bundles.some(b=>b.id===platformState.selected))platformState.selected=platformState.bundles[0]?.id||'';
     }
   }
-  return result;
+  return saved;
 }
 function migrateResults(results){
   const merged={};
@@ -252,9 +233,9 @@ let db, saveProblem='';
 try{
   const saved=JSON.parse(localStorage.getItem(STORE)??localStorage.getItem(PREVIOUS_STORE));
   const legacy=!saved&&JSON.parse(localStorage.getItem(LEGACY_STORE));
-  if(saved?.schema===2&&saved.releases)db=saved;
+  if(saved?.schema===2&&saved.releases)db=removeDemoData(saved);
   else if(legacy?.schema===1&&legacy.releases?.[newTag]){
-    db=migrateState(legacy);
+    db=removeDemoData(migrateState(legacy));
     try{localStorage.setItem(STORE,JSON.stringify(db))}catch{saveProblem='Сохранение недоступно'}
   }else db=makeState();
 }catch{db=makeState();saveProblem='Хранилище браузера недоступно или сохранение повреждено'}
@@ -416,7 +397,7 @@ function modal(title,html,wide=false,back=false){
   $('#dialog-body').innerHTML=html;el.className=wide?'wide':'';
   if(!el.open){el.showModal();el.scrollTop=0}
 }
-function closeModal(){++importEpoch;runDraft=null;$('#dialog').close();openNetwork=null}
+function closeModal(){++importEpoch;runDraft=null;backupDraft=null;$('#dialog').close();openNetwork=null}
 function releaseDialog(editing=false){
   const current=editing?db.releases[release]:null;
   const selected=current?activePlatforms():platforms;
@@ -798,7 +779,7 @@ function sourcesDialog(){
   <div class="list-title"><h3>Форматы, страны, важность и Optimal Setup</h3>${btn('Обновить данные','refresh-sources','small',disabled(refreshing))}</div>
   <p>Важность из Google Sheets: 1 — высокая, 2 — средняя, 3 — низкая. Для обеих платформ Optimal Setup берётся из Android README.</p>
   <div class="files">${Object.entries(sources).map(([key,source])=>`<div>${href(source.url,source.label)} <span class="source-state ${source.failed?'warn':''}">· ${refreshing?'Загрузка…':source.failed?'Источник недоступен · использованы данные от '+dateText(external[key].date):source.loaded?'Загружено из источника':'Снимок от '+dateText(external[key].date)}</span></div>`).join('')}</div>
-  <h3>Прогоны и конфигурации</h3><p>Начальные результаты и идентификаторы бандлов демонстрационные. Состояние конфига отмечается в таблице подготовки. Отчёт привязывается к выбранному релизу, платформе и бандлу в разделе «Взято в тест».</p><p>${href(exampleUrl,'Пример QA-отчёта')}</p><div class="divider"></div>
+  <h3>Прогоны и конфигурации</h3><p>Состояние конфига отмечается в таблице подготовки. Отчёт привязывается к выбранному релизу, платформе и бандлу в разделе «Взято в тест».</p><p>${href(exampleUrl,'Пример QA-отчёта')}</p><div class="divider"></div>
   ${release?`<div class="list-title"><div><b>${esc(releaseName(release))} · ${closed()?'QA завершён':'QA в работе'}</b><div class="fine">Завершение фиксирует план и закрывает редактирование проверок.</div></div>${btn(closed()?'Возобновить QA':'Завершить QA','lock','small')}</div>`:''}</div>`);
 }
 function parseNetworks(data){
@@ -1146,6 +1127,159 @@ async function exportResults(button){
     toast('Не удалось загрузить экспорт XLS. Попробуйте ещё раз.');
   }finally{button.disabled=false}
 }
+const BACKUP_TYPE='cas-network-qa.backup';
+let backupDraft=null;
+const attachmentsOf=data=>Object.values(data.releases).flatMap(row=>Object.values(row.platforms))
+  .flatMap(p=>p.bundles).flatMap(b=>Object.values(b.manual).flat()).map(e=>e.attachment).filter(Boolean);
+function backupSummary(data){
+  const bundles=Object.values(data.releases).flatMap(row=>Object.values(row.platforms)).flatMap(p=>p.bundles);
+  const count=group=>Object.values(group).flat().length;
+  const results=bundles.reduce((sum,b)=>sum+count(b.manual)+Object.values(b.reports).reduce((n,r)=>n+count(r.results),0),0);
+  return `Релизов: ${Object.keys(data.releases).length} · Бандлов: ${bundles.length} · Результатов: ${results} · Файлов логов: ${attachmentsOf(data).length}`;
+}
+function backupDialog(){
+  backupDraft=null;
+  modal('Резервная копия',`<p>В файл попадают все релизы, бандлы, результаты, отчёты и прикреплённые логи.</p>
+    <p class="fine">Сейчас в браузере · ${backupSummary(db)}</p>
+    <div class="actions" style="margin-top:12px">${btn(icon('download')+' Сохранить в файл','save-backup','primary')}</div>
+    <div class="divider"></div><h3>Загрузить из файла</h3>
+    <label class="field">Файл резервной копии<input id="backup-file" type="file" accept=".json,application/json"></label>
+    <div id="form-error" class="feedback" role="alert"></div><div id="backup-preview"></div>`);
+}
+const toBase64=blob=>new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result.slice(reader.result.indexOf(',')+1));
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(blob);
+});
+const fromBase64=value=>new Blob([Uint8Array.from(atob(value),c=>c.charCodeAt(0))]);
+async function saveBackup(button){
+  button.disabled=true;
+  try{
+    const data=JSON.parse(JSON.stringify(db)),files={};
+    let missing=0;
+    for(const {id} of attachmentsOf(data)){
+      const blob=await withLogFiles('readonly',store=>store.get(id));
+      if(blob)files[id]=await toBase64(blob);else missing++;
+    }
+    const savedAt=new Date();
+    const url=URL.createObjectURL(new Blob([JSON.stringify({type:BACKUP_TYPE,version:1,savedAt:savedAt.toISOString(),data,files})],{type:'application/json'}));
+    const pad=n=>String(n).padStart(2,'0');
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=`CAS-QA-${savedAt.getFullYear()}-${pad(savedAt.getMonth()+1)}-${pad(savedAt.getDate())}-${pad(savedAt.getHours())}${pad(savedAt.getMinutes())}.json`;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast(missing?'Копия сохранена. Не найдено файлов логов: '+missing:'Копия сохранена в файл');
+  }catch{formError('Не удалось сохранить копию.')}
+  finally{button.disabled=false}
+}
+// A backup may come from someone else, so rebuild it field by field instead of trusting its contents.
+function readBackup(raw){
+  const source=JSON.parse(raw);
+  if(source?.type!==BACKUP_TYPE)throw Error('Это не резервная копия QA Workspace.');
+  if(source.version!==1)throw Error('Копия создана в другой версии инструмента.');
+  const need=ok=>{if(!ok)throw Error('Файл повреждён или содержит неизвестные данные.')};
+  const object=v=>{need(v&&typeof v==='object'&&!Array.isArray(v));return v};
+  const list=v=>{need(Array.isArray(v));return v};
+  const str=v=>{need(typeof v==='string');return v};
+  const optional=(from,to,keys)=>{for(const key of keys)if(from[key]!==undefined)to[key]=str(from[key]);return to};
+  const mapObject=(v,keyOk,read)=>Object.fromEntries(Object.entries(object(v)).map(([key,item])=>{need(keyOk(key));return [key,read(item,key)]}));
+  const releaseKey=key=>/^[0-9a-z][0-9a-z._-]*$/i.test(key);
+  const caseKey=key=>{const parts=key.split('|');return parts.length===2&&isArtifact(parts[0])&&formatList.includes(parts[1])};
+  const date=v=>{need(Number.isFinite(Date.parse(str(v))));return v};
+  const webUrl=v=>{need(!str(v)||safeUrl(v));return v};
+  const attempt=e=>{
+    object(e);need(statusList.includes(e.status));
+    const out=optional(e,{status:e.status,when:date(e.when)},['actual','comment','logs','legacyRegion']);
+    if(e.url!==undefined)out.url=webUrl(e.url);
+    if(e.line!==undefined){need(Number.isInteger(e.line));out.line=e.line}
+    if(e.attachment){
+      const {id,name,size}=object(e.attachment);
+      need(/^[0-9a-f-]{36}$/.test(id)&&Number.isFinite(size));
+      out.attachment={id,name:str(name),size};
+    }
+    return out;
+  };
+  const results=v=>mapObject(v,caseKey,items=>list(items).map(attempt));
+  const readBundle=(b,p)=>{
+    object(b);
+    need(new RegExp('^(?:'+bundleIdPatterns[p]+')$').test(str(b.id)));
+    need(list(b.formats).length&&b.formats.every(f=>formatList.includes(f)));
+    return {id:b.id,name:str(b.name??''),formats:b.formats.slice(),optimal:!!b.optimal,template:str(b.template),
+      prep:mapObject(b.prep,isArtifact,s=>({take:!!object(s).take,config:!!s.config,manual:!!s.manual})),
+      manual:results(b.manual),
+      reports:mapObject(b.reports,key=>/^[A-Za-z0-9_-]+@\d+$/.test(key),r=>
+        optional(object(r),{url:webUrl(r.url),when:date(r.when),results:results(r.results)},['name','country','comment']))};
+  };
+  const isPlatform=p=>platforms.includes(p),kinds=['update','new','carry'];
+  const readPlatform=(v,p)=>{
+    const bundles=list(object(v).bundles).map(b=>readBundle(b,p));
+    need(new Set(bundles.map(b=>b.id)).size===bundles.length);
+    const out={bundles,selected:str(v.selected??''),waive:mapObject(v.waive,caseKey,str)};
+    if(v.adapters)out.adapters=mapObject(v.adapters,isArtifact,a=>{need(kinds.includes(object(a).kind));return {kind:a.kind,version:str(a.version)}});
+    return out;
+  };
+  const readNode=(n,id)=>{
+    need(object(n).id===id&&kinds.includes(n.kind));
+    return {id,kind:n.kind,cases:list(n.cases).map(c=>{
+      need(formatList.includes(object(c).f));
+      return optional(c,{f:c.f,from:str(c.from)},['fromLabel']);
+    })};
+  };
+  object(source.data);need(source.data.schema===2);
+  const data={schema:2,releases:mapObject(source.data.releases,releaseKey,row=>{
+    const out={closed:!!object(row).closed,platforms:mapObject(row.platforms,isPlatform,readPlatform)};
+    if(row.name!==undefined){need(releasePattern.test(str(row.name)));out.name=row.name}
+    if(row.previousNames)out.previousNames=list(row.previousNames).map(str);
+    if(row.frozen)out.frozen=mapObject(row.frozen,isPlatform,nodes=>mapObject(nodes,isArtifact,readNode));
+    return out;
+  })};
+  const wanted=new Set(attachmentsOf(data).map(a=>a.id)),files=new Map();
+  for(const [id,value] of Object.entries(object(source.files)))if(wanted.has(id)){
+    need(/^[A-Za-z0-9+/]*={0,2}$/.test(str(value))&&value.length%4===0);
+    files.set(id,fromBase64(value));
+  }
+  return {data:removeDemoData(data),files,savedAt:date(source.savedAt)};
+}
+async function previewBackup(input){
+  const file=input.files[0],preview=$('#backup-preview');
+  backupDraft=null;preview.innerHTML='';formError('');
+  if(!file)return;
+  let draft;
+  try{draft=readBackup(await file.text())}
+  catch(error){
+    if(input.isConnected&&input.files[0]===file)formError(error instanceof SyntaxError?'Файл не читается: это не JSON.':error.message);
+    return;
+  }
+  if(!input.isConnected||input.files[0]!==file)return;
+  backupDraft=draft;
+  preview.innerHTML=`<p>Копия от ${esc(new Date(draft.savedAt).toLocaleString('ru-RU'))}</p><p class="fine">${backupSummary(draft.data)}</p>
+    <p class="note warn">Копия полностью заменит текущие данные в этом браузере. Если они нужны, сначала сохраните их в файл.</p>
+    <div class="dialog-foot">${btn('Отмена','close')}${btn('Заменить данные','restore-backup','danger')}</div>`;
+}
+async function restoreBackup(button){
+  const draft=backupDraft;
+  if(!draft)return;
+  button.disabled=true;
+  const previousFiles=new Set(attachmentsOf(db).map(a=>a.id));
+  const added=[...draft.files].filter(([id])=>!previousFiles.has(id));
+  const discard=ids=>ids.length?withLogFiles('readwrite',store=>{ids.forEach(id=>store.delete(id))}).catch(()=>{}):null;
+  try{
+    if(added.length)await withLogFiles('readwrite',store=>{added.forEach(([id,blob])=>store.put(blob,id))});
+    localStorage.setItem(STORE,JSON.stringify(draft.data));
+  }catch{
+    await discard(added.map(([id])=>id));
+    button.disabled=false;
+    formError('Не удалось загрузить копию: не хватает места или хранилище недоступно. Текущие данные не изменены.');
+    return;
+  }
+  db=draft.data;
+  const kept=new Set(attachmentsOf(db).map(a=>a.id));
+  selectContext(release,platform);
+  resetList();commitDialog('Данные загружены из файла');
+  void discard([...previousFiles].filter(id=>!kept.has(id)));
+}
 function commitDialog(msg){save();closeModal();render();toast(msg)}
 function formError(msg){const el=$('#dialog[open] #form-error')||$('#content #form-error');if(el)el.textContent=msg;else toast(msg)}
 document.addEventListener('click',async event=>{
@@ -1164,6 +1298,9 @@ document.addEventListener('click',async event=>{
     case 'delete-bundle':confirmBundleRemoval();break;
     case 'download-log-file':await downloadLogFile(target.dataset.key,target.dataset.filename);break;
     case 'confirm-delete-bundle':deleteBundle(id);break;
+    case 'backup':backupDialog();break;
+    case 'save-backup':await saveBackup(target);break;
+    case 'restore-backup':await restoreBackup(target);break;
     case 'sources':sourcesDialog();break;
     case 'refresh-sources':await refreshSources();break;
     case 'compare':compareDialog();break;
@@ -1249,6 +1386,7 @@ document.addEventListener('change',e=>{
     caseDialog(id,f,el.value);
     $('[data-case-bundle]').focus({preventScroll:true});
   }
+  if(el.id==='backup-file')void previewBackup(el);
   if(el.id==='filter'){filter=el.value;renderContent();$('#filter').focus()}
   if(el.matches('#case-form [name="attachment"]')){
     formError(el.files[0]?.size>logFileLimit?'Файл должен быть не больше 5 МБ.':'');
@@ -1391,7 +1529,7 @@ document.addEventListener('submit',async e=>{
     }
   }
 });
-$('#dialog').addEventListener('cancel',()=>{openNetwork=null;runDraft=null;++importEpoch});
+$('#dialog').addEventListener('cancel',()=>{openNetwork=null;runDraft=null;backupDraft=null;++importEpoch});
 window.addEventListener('storage',e=>{if(e.key===STORE&&e.newValue){try{const next=JSON.parse(e.newValue);if(next.schema!==2)return;db=next;memo.clear();selectContext(release,platform);if($('#dialog').open)closeModal();render();toast('Данные обновлены в другой вкладке')}catch{}}});
 window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));selectContext(h.get('release'),h.get('platform'));if($('#dialog').open)closeModal();resetList();render()});
 $('#mark').innerHTML=icon('layers');
