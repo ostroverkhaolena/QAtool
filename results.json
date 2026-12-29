@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T17:41:06.000Z",
+ "savedAt": "2026-12-29T17:42:52.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -860,7 +860,7 @@
      "iOS": {
       "bundles": [
        {
-        "id": "ai.cas.cleverfold",
+        "id": "6831571085",
         "name": "",
         "formats": [
          "Banner",
@@ -952,7 +952,7 @@
         }
        }
       ],
-      "selected": "ai.cas.cleverfold",
+      "selected": "6831571085",
       "waive": {}
      }
     }
@@ -966,7 +966,8 @@
    "4.10.0-update-adapters|Android",
    "4.10.0-update-adapters|Android|ai.cas.cleverfold",
    "4.10.0-update-adapters|iOS",
-   "4.10.0-update-adapters|iOS|ai.cas.cleverfold"
+   "4.10.0-update-adapters|iOS|ai.cas.cleverfold",
+   "4.10.0-update-adapters|iOS|6831571085"
   ]
  },
  "files": {}
