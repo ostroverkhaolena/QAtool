@@ -1,7 +1,7 @@
 {
  "type": "cas-network-qa.backup",
  "version": 1,
- "savedAt": "2026-12-29T14:57:12.000Z",
+ "savedAt": "2026-12-29T15:02:48.000Z",
  "data": {
   "schema": 2,
   "releases": {
@@ -176,6 +176,14 @@
            "comment": "Test Ads. BID: Ad Impression в логе 29.12 13:37:30, клик есть, ставка $0.0109 получена и выиграла (клиентский Bid). Ошибка HTTP 400 {\"nbr\":2102} из прошлой записи относится только к ServerBid. Тестовый режим, адаптер 1.10.9.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/1wP9TqPC5wJw1Si2V3th38ERs1-tXi40S/view",
            "ads": "test"
+          },
+          {
+           "when": "2026-12-29T15:02:26.850Z",
+           "status": "Pass",
+           "ads": "live",
+           "actual": "UA",
+           "comment": "Live Ads. BID: Ad Impression в логе 29.12 16:43:17 и 16:44:05, клика в логе нет, ставки $0.0242 и $0.1495 (блок CasBid). MREC не запускали. Адаптер 1.10.9.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1Fjlf28KOKtKJFy9OWhnABbFsrOEi5GkO/view"
           }
          ],
          "bluesea|Interstitial": [
@@ -434,6 +442,14 @@
            "comment": "Test Ads. Показа нет: No Fill (Code: 3) в логе 29.12. BID: Banner 14:40:06, MREC 14:40:16, ответ сети 204 has no bid. FLOOR: Banner 14:42:50, MREC 14:43:01. Загружена LastPage. Тестовый режим, адаптер 17.2.41.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/1f1n9VYoR4mGkoGFai0IaOSdADg4BVEyh/view",
            "ads": "test"
+          },
+          {
+           "when": "2026-12-29T15:02:27.874Z",
+           "status": "Pass",
+           "ads": "live",
+           "actual": "UA",
+           "comment": "Live Ads. BID: Ad Impression в логе 29.12 16:43:29, клика в логе нет, ставка $0.011467 (блок CasNatBid, нативная реклама в баннере). Блок CasBid во всех запросах No Fill. MREC не запускали. Адаптер 17.2.41.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1Fjlf28KOKtKJFy9OWhnABbFsrOEi5GkO/view"
           }
          ],
          "mintegral|AppOpen": [
@@ -712,6 +728,14 @@
            "actual": "UA",
            "comment": "Test Ads. FLOOR, повтор: показа нет, та же ошибка без текста (Code: 0) в логе 29.12: Banner 16:13:47, MREC 16:13:52, показана LastPage. Причину SDK не пишет, уточняется. Тестовый режим, адаптер 6.0.0.0, SDK 4.9.0",
            "logs": "https://drive.google.com/file/d/17KpYSPFNLsoQLmGOLwGheIi2MvaC3-4-/view"
+          },
+          {
+           "when": "2026-12-29T15:02:28.898Z",
+           "status": "Internal error",
+           "ads": "live",
+           "actual": "UA",
+           "comment": "Live Ads. FLOOR: показа нет, та же ошибка без текста (Code: 0) в логе 29.12 с 16:43:12 по 16:46:22, 17 отказов подряд, реальный аккаунт 211588913. Причину SDK не пишет, уточняется. MREC не запускали. Адаптер 6.0.0.0, SDK 4.9.0",
+           "logs": "https://drive.google.com/file/d/1Fjlf28KOKtKJFy9OWhnABbFsrOEi5GkO/view"
           }
          ],
          "startio|Interstitial": [
@@ -783,12 +807,14 @@
         },
         "reports": {},
         "ads": {
-         "startio|Banner": "test",
+         "startio|Banner": "live",
          "startio|Interstitial": "test",
          "startio|Rewarded": "test",
          "startio|Native": "test",
          "superawesome|Interstitial": "test",
-         "superawesome|Rewarded": "test"
+         "superawesome|Rewarded": "test",
+         "bluesea|Banner": "live",
+         "mintegral|Banner": "live"
         }
        }
       ],
