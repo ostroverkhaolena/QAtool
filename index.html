@@ -61,7 +61,7 @@ main{padding:28px 0 36px}.crumb{font-size:12px;color:var(--muted);display:flex;g
 .export-results{white-space:nowrap}
 @media(max-width:920px){.bundle-tools{padding-left:14px;padding-right:14px}.table-wrap table{min-width:780px}.prep-panel table{min-width:600px}}
 @media(max-width:640px){
-  .prep-panel .panel-head{flex-wrap:wrap}
+  .prep-panel .panel-head,#checklist .panel-head{flex-wrap:wrap}
   .prep-panel table{min-width:565px;table-layout:fixed}
   .prep-panel .avatar{display:none}
   .prep-panel .type-column{white-space:normal}
@@ -126,7 +126,6 @@ const reqGeo=g=>g.split(',').map(x=>x.trim().toUpperCase().replace(/^ANY EXCEPT 
 const displayGeo=g=>g==='ANY'?'Любая':g.startsWith('!')?'Кроме '+g.slice(1):g;
 const ck=(id,f)=>id+'|'+f;
 const dateText=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
-const d=new URLSearchParams(location.hash.slice(1));
 let release='',platform='Android';
 let view='networks', query='',filter='all',openNetwork=null,runDraft=null;
 const tableSort={};
@@ -318,9 +317,9 @@ const bundleDisplayName=app=>app.name?app.name+' · '+app.id:app.id;
 const bundleOptions=(apps=state().bundles)=>apps.map(app=>[app.id,bundleDisplayName(app)]);
 const closed=()=>!!db.releases[release]?.closed;
 // The published progress is shown read-only and never touches the data of this browser.
-let shared=null,sharedMode=false,ownDb=null;
+let shared=null,sharedMode=false,ownDb=null,link=null,awaitingShared=false;
 const locked=()=>sharedMode||closed();
-const sharedActions=new Set(['close','clear-formats','sources','refresh-sources','compare','platform','view','sort-column','network','case','back-network','copy','copy-checklist','export-results','report-rows','show-shared','show-own']);
+const sharedActions=new Set(['close','clear-formats','sources','refresh-sources','compare','platform','view','sort-column','network','case','back-network','copy','copy-checklist','copy-link','export-results','report-rows','show-shared','show-own']);
 const prep=(app,id)=>app.prep[id]??{
   take:['custom','empty','full-max'].includes(app.template),
   config:app.template==='full-max'&&fullMaxPreset.has(id),
@@ -336,7 +335,7 @@ const reasons=id=>{
   return [!s.config&&'Нужен конфиг',!built(app,id)&&'Нужна сборка'].filter(Boolean);
 };
 const memo=new Map();
-function history(app,key){
+function caseHistory(app,key){
   const rows=[...(app.manual[key]||[])];
   for(const report of Object.values(app.reports)){
     for(const result of report.results[key]||[])rows.push({...result,when:result.when||report.when,url:report.url});
@@ -358,11 +357,11 @@ function latestResult(rows){
 }
 function coverageFor(platformState,key,bundles=platformState.bundles){
   // Test and live results are separate, so a new result of one type does not replace the other.
-  const statuses=bundles.flatMap(b=>{const rows=history(b,key);return adsTypes.flatMap(([type])=>latestOutcomes(byAds(rows,type)))});
+  const statuses=bundles.flatMap(b=>{const rows=caseHistory(b,key);return adsTypes.flatMap(([type])=>latestOutcomes(byAds(rows,type)))});
   return {pass:statuses.some(e=>e.status==='Pass'),fail:statuses.some(e=>e.status==='Fail'),waive:platformState.waive[key]||''};
 }
-const adsOf=(app,key)=>app.ads?.[key]||latestResult(history(app,key))?.ads||'test';
-const currentResult=(app,key)=>latestResult(byAds(history(app,key),adsOf(app,key)));
+const adsOf=(app,key)=>app.ads?.[key]||latestResult(caseHistory(app,key))?.ads||'test';
+const currentResult=(app,key)=>latestResult(byAds(caseHistory(app,key),adsOf(app,key)));
 const coverage=(r,p,id,f,bundles)=>coverageFor(state(r,p),ck(id,f),bundles);
 const isSkipped=(id,format)=>!!state().waive[ck(id,format)];
 function plan(r=release,p=platform){
@@ -407,9 +406,31 @@ function save(){
   try{localStorage.setItem(STORE,JSON.stringify(db));saveProblem=''}catch{saveProblem='Сохранение недоступно. Изменения действуют до закрытия страницы.'}
   $('#save-note').textContent=saveProblem||'Изменения сохраняются в этом браузере';
 }
+// The address describes the open page: release, platform, tab, bundle and whether it is the published progress.
+function linkHash(published){
+  const params={release,platform,tab:view},app=release&&bundle();
+  if(app)params.bundle=app.id;
+  if(published)params.shared='1';
+  return '#'+new URLSearchParams(params);
+}
 function changeLocation(){
-  const hash=new URLSearchParams({release,platform}).toString();
-  try{window.history.replaceState(null,'','#'+hash)}catch{}
+  try{window.history.replaceState(null,'',linkHash(sharedMode||awaitingShared))}catch{}
+}
+function readLink(){
+  const h=new URLSearchParams(location.hash.slice(1)),tab=h.get('tab');
+  return {release:h.get('release'),platform:h.get('platform'),bundle:h.get('bundle'),
+    tab:tabDefs.some(([v])=>v===tab)?tab:'',shared:h.get('shared')==='1'};
+}
+function openLink(target){
+  selectContext(target.release,target.platform);
+  if(release&&target.bundle&&findBundle(target.bundle))state().selected=target.bundle;
+  if(target.tab)view=target.tab;
+}
+function announceLink(target){
+  const missing=target.release&&target.release!==release||target.platform&&target.platform!==platform
+    ||target.bundle&&target.bundle!==(release&&bundle()?.id);
+  if(missing)toast('Чек-листа из ссылки нет '+(sharedMode?'в общем прогрессе':'в ваших данных')+(release?'. Открыт '+releaseName(release)+' · '+platform:''));
+  else if(target.shared&&view==='tests')$('#checklist')?.scrollIntoView();
 }
 const icons={layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',prep:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><circle cx="15" cy="17" r="2.5" fill="currentColor"/>',test:'<path d="M7 4h10v17H4V4h3Zm2-1h6v3H9zM7 13l2 2 4-5"/>',search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/>',next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',android:'<path d="m7 6-2-3m12 3 2-3"/><path d="M2 16a10 10 0 0 1 20 0v2H2z" fill="currentColor" stroke="none"/><circle cx="7" cy="13" r="1" fill="white" stroke="none"/><circle cx="17" cy="13" r="1" fill="white" stroke="none"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h13v2"/>',link:'<path d="m10 13 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l5-5a3.5 3.5 0 0 1 5 0m0 12a3.5 3.5 0 0 0 5 0l5-5a3.5 3.5 0 0 0-5-5l-1 1"/>',box:'<path d="m12 3 8 4-8 4-8-4zM4 7v10l8 4 8-4V7m-8 4v10"/>',trash:'<path d="M4 7h16m-11 0V4h6v3M6 7l1 13h10l1-13m-8 3v7m4-7v7"/>',download:'<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>'};
 const icon=id=>`<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[id]||''}</svg>`;
@@ -707,6 +728,7 @@ function testsView(nodes){
   ];
   const exportResult=btn(icon('download')+' Экспорт результатов','export-results','small export-results');
   const copy=btn(icon('copy')+' Скопировать','copy-checklist','small');
+  const copyLink=btn(icon('link')+' Ссылка','copy-link','small','title="Скопировать ссылку на этот чек-лист. По ней откроется общий прогресс"');
   const attach=btn(icon('link')+' Привязать отчёт','import','primary',disabled(locked()));
   return `<section class="panel report-list">${panelHead('QA-отчёты',`<div class="actions">${attach}${removeBundleButton()}</div>`)}
     <div class="bundle-tools">${appContext()}${bundleControls()}</div>
@@ -720,7 +742,7 @@ function testsView(nodes){
         ${!locked()?btn('Редактировать отчёт','edit-report','small',`data-key="${esc(key)}"`):''}
       </div>
     </div>`).join('')||'<div class="report-item muted">Пока нет привязанных отчётов для этого бандла.</div>'}</section>
-    <section class="panel">${panelHead('Чек-лист бандла',`<div class="actions">${exportResult}${copy}</div>`)}
+    <section class="panel" id="checklist">${panelHead('Чек-лист бандла <span class="fine">'+esc(releaseName(release))+'</span>',`<div class="actions">${copyLink}${exportResult}${copy}</div>`)}
     ${toolbar([['all','Все результаты'],...statusList,skipLabel,['carry','Перенесено']],formats)}
     ${tableList(columns,rows,({n,c,status,ads,comment})=>`<tr${status===skipLabel?' class="skip-case"':''}><td>${netName(n)}</td><td>${c.f}</td><td>${esc(availability(n.id))}</td><td>${adsCell(n.id,c.f,ads)}</td><td>${chip(status,status===skipLabel?'ok':tones[status])}</td>${commentCell(comment)}<td>${ready(b,n.id)?chip('Готово','ok'):chip(reasons(n.id)[0]||'Проверить','warn')}</td><td>${btn('Проверка','case','small',`data-id="${n.id}" data-f="${c.f}"`)}</td></tr>`,'проверок')}</section>`;
 }
@@ -728,7 +750,7 @@ function networkDialog(id,bundleId=''){
   const n=plan()[id],m=adapterRecord(id),ch=releaseData().changes[id],formats=networkFormats(id);
   const selected=findBundle(bundleId);
   const bundles=selected?[selected]:state().bundles;
-  const cases=selected?n.cases.filter(c=>canTest(selected,id,c.f)||history(selected,ck(id,c.f)).length):n.cases;
+  const cases=selected?n.cases.filter(c=>canTest(selected,id,c.f)||caseHistory(selected,ck(id,c.f)).length):n.cases;
   const s=stats({...n,cases},release,platform,bundles);
   openNetwork={id,bundleId:selected?.id||''};
   const listed=ch?.listed.length>1?`<p class="note">В релизе указаны ${ch.listed.join(' и ')}. В каталоге тега — ${m.version}.</p>`:'';
@@ -790,9 +812,9 @@ function deleteBundle(id){
 }
 function caseDialog(id,f,bundleId){
   const b=findBundle(bundleId)||bundle(),k=ck(id,f),v=coverage(release,platform,id,f);
-  const hist=history(b,k),ads=adsOf(b,k),last=currentResult(b,k),available=canTest(b,id,f);
+  const hist=caseHistory(b,k),ads=adsOf(b,k),last=currentResult(b,k),available=canTest(b,id,f);
   const attrs=`data-id="${id}" data-f="${f}" data-app="${esc(b.id)}"`;
-  const apps=state().bundles.filter(app=>app===b||canTest(app,id,f)||history(app,k).length);
+  const apps=state().bundles.filter(app=>app===b||canTest(app,id,f)||caseHistory(app,k).length);
   const bundleLabel=openNetwork?`<label class="inline"><span>Бандл</span><select class="bundle-select" data-case-bundle ${attrs}>${options(bundleOptions(apps),b.id)}</select></label>`:`<span class="bundle-id-text">Бандл · ${esc(bundleDisplayName(b))}</span>`;
   const version=adapterRecord(id).version;
   const timeline=hist.map(e=>{
@@ -1087,8 +1109,8 @@ function setFormatSkipped(id,format,skipped,reason){
   if(skipped)state().waive[key]=(reason??state().waive[key])||skipLabel;
   else delete state().waive[key];
 }
-async function copyText(text,title){
-  try{await navigator.clipboard.writeText(text);toast('Скопировано в буфер обмена')}
+async function copyText(text,title,done='Скопировано в буфер обмена'){
+  try{await navigator.clipboard.writeText(text);toast(done)}
   catch{modal(title,`<label class="field">Выделите и скопируйте текст<textarea readonly id="copy-text">${esc(text)}</textarea></label>`);$('#copy-text').select()}
 }
 function checklistRows(app){
@@ -1333,21 +1355,26 @@ async function restoreBackup(button){
 }
 const hasResults=data=>Object.values(data.releases).some(row=>Object.values(row.platforms).some(p=>p.bundles.some(b=>
   Object.keys(b.reports).length||Object.values(b.manual).some(items=>items.length))));
-function showShared(on,context=[release,platform]){
+function showShared(on,target={release,platform}){
   if(on===sharedMode||(on&&!shared))return;
   if(on){ownDb=db;db=shared.data}else{db=ownDb;ownDb=null}
   sharedMode=on;memo.clear();
   if($('#dialog').open)closeModal();
-  selectContext(...context);resetList();render();
+  openLink(target);resetList();render();
 }
 async function loadShared(){
   try{
     const response=await fetch('results.json',{cache:'no-cache'});
-    if(!response.ok)return;
+    if(!response.ok)throw new Error(response.status);
     shared=readBackup(await response.text());
-  }catch{return}
-  if(!hasResults(db)&&!$('#dialog').open){
-    view='tests';showShared(true,[d.get('release'),d.get('platform')]);
+  }catch{
+    if(awaitingShared)toast('Не удалось загрузить общий прогресс. Обновите страницу');
+    return;
+  }
+  if(awaitingShared||!hasResults(db)&&!$('#dialog').open){
+    awaitingShared=false;
+    if(!link.tab)view='tests';
+    showShared(true,link);announceLink(link);
   }else renderShared();
 }
 function renderShared(){
@@ -1406,7 +1433,7 @@ document.addEventListener('click',async event=>{
       const apps=state().bundles;
       const key=ck(id,f);
       const app=findBundle(openNetwork.bundleId)
-        ||apps.find(b=>history(b,key).length)
+        ||apps.find(b=>caseHistory(b,key).length)
         ||(canTest(bundle(),id,f)?bundle():apps.find(b=>canTest(b,id,f)));
       openNetwork.format=f;
       openNetwork.scroll=$('#dialog').scrollTop;
@@ -1437,6 +1464,12 @@ document.addEventListener('click',async event=>{
       break;
     }
     case 'copy-checklist':await copyText(checklistText(),'Чек-лист для Google Sheets');break;
+    case 'copy-link':{
+      const published=shared?.data.releases[release]?.platforms[platform]?.bundles.some(b=>b.id===bundle()?.id);
+      await copyText(location.href.split(/[?#]/)[0]+linkHash(true),'Ссылка на чек-лист',
+        published?'Ссылка скопирована. По ней откроется общий прогресс':'Ссылка скопирована, но этот чек-лист ещё не опубликован');
+      break;
+    }
     case 'export-results':await exportResults(target);break;
     case 'import':if(!locked())importDialog();break;
     case 'edit-report':if(!locked())importDialog(target.dataset.key);break;
@@ -1624,9 +1657,19 @@ document.addEventListener('submit',async e=>{
 });
 $('#dialog').addEventListener('cancel',()=>{openNetwork=null;runDraft=null;backupDraft=null;++importEpoch});
 window.addEventListener('storage',e=>{if(e.key===STORE&&e.newValue){try{const next=JSON.parse(e.newValue);if(next.schema!==2)return;if(sharedMode){ownDb=prepareState(next);return}db=prepareState(next);memo.clear();selectContext(release,platform);if($('#dialog').open)closeModal();render();toast('Данные обновлены в другой вкладке')}catch{}}});
-window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));selectContext(h.get('release'),h.get('platform'));if($('#dialog').open)closeModal();resetList();render()});
+window.addEventListener('hashchange',()=>{
+  link=readLink();
+  if($('#dialog').open)closeModal();
+  if(link.shared&&!sharedMode){
+    if(!shared){awaitingShared=true;void loadShared();return}
+    showShared(true,link);
+  }else{openLink(link);resetList();render()}
+  announceLink(link);
+});
 $('#mark').innerHTML=icon('layers');
-selectContext(d.get('release'),d.get('platform'));
+link=readLink();
+awaitingShared=link.shared;
+openLink(link);
 render();
 refreshSources();
 void loadShared();
